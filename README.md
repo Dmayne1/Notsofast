@@ -1,12 +1,13 @@
 # Not So Fast
 
-A daily game: three trick questions, three minutes, three green lights.
+A daily game: three trick questions, two minutes each, three green lights.
 
 Live at https://playnotsofast.com
 
 - `index.html` is the whole site. It is built from the files in `src/`.
 - To rebuild after a change: `node src/build.js`
 - To re-check every puzzle answer: `node src/test.js`
+- `AUTOPILOT.md` is the weekly run that locks the calendar, re-grades questions from live results and adds new ones. `autopilot/LOG.md` is what each run did.
 - `CNAME` tells GitHub Pages which domain to serve.
 - `og.png` is the picture shown when the link is shared. `icon.png` is the home-screen icon.
 
@@ -22,24 +23,24 @@ be clicked, and the keyboard works too.
 
 ## The one idea
 
-Three lights and one clock. A right answer turns a light green; the trap, a wrong answer or
+Three lights and a clock that starts again for each question. A right answer turns a light green; the trap, a wrong answer or
 running out of time turns it red. The goal is three greens.
 
 - **Green means go.** The light changes and the next question arrives by itself. Nothing to press.
 - **Red means stop.** The clock stops and the screen shows the answer and one line on why, with
   one button to carry on.
-- **One clock for all three.** Three minutes, running only while a question is on screen. If it
-  runs out, the question on screen and any not yet reached turn red; greens already won stay.
+- **A fresh clock for each question.** Two minutes, running only while that question is on
+  screen. If it runs out, that question turns red and shows its answer, like any other red, and
+  the next question starts with a full two minutes.
 
 The clock's consequence is shown, not written. The top of the screen is one instrument: the
 lights on the left, the clock on the right, and between them a fuse that burns from the clock
 towards the lights, with a spark at the burning end. In the last fifteen seconds the fuse turns
-red and every light still to be won flashes red. When the spark arrives, those lights turn red
-one after another. On a stop screen the clock keeps its place, greyed, with a pause mark.
+red and the light being played for flashes red. When the spark arrives, that light turns red.
+On a stop screen the clock keeps its place, greyed, with a pause mark.
 
-The score is how many greens, with total time to break a tie. Party and endless mode keep a
-clock per question (a minute each), because there the questions belong to different players or
-never end.
+The score is how many greens, with total time to break a tie. Party and endless mode use a
+shorter clock per question (a minute each).
 
 Every screen is built around that:
 
@@ -138,10 +139,12 @@ one whose idea was met longest ago.
 
 **A day that has been played never changes.** `SERVED` in `src/engine.js` lists every day already
 live, slot by slot, and the calendar hands those back untouched. Before changing the bank (a new
-kind, a new grade, anything in the calendar rules), run `node src/freeze.js` and paste its output
-over `SERVED`, so today and every earlier day are locked first. The test file checks the lock.
-Rewording a family changes its text on any day, locked or not, so leave today's three families
-alone until tomorrow.
+kind, a new grade, anything in the calendar rules), run `node src/freeze.js`. It writes every day
+up to three days from now into `SERVED`, as the live game serves it, and keeps the exact wording
+and answer of each locked day in `src/served.json`. The test file fails if the lock does not reach
+past today, or if any change has altered a locked day's wording or answer. So an existing family
+is never reworded: to retire a question add it to `RESTED`, to move it change its `GRADE`, and new
+kinds get a first day in `FROM` so they arrive one at a time.
 
 A day can also be set by hand, as days 12 to 18 were for the first week on TikTok: write its three
 slots into `SERVED` and list the day in `PINNED`, which exempts it from the no-early-return checks.

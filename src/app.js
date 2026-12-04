@@ -5,7 +5,9 @@
   var NAME = 'Not So Fast';            // change it here and it changes everywhere
   var SITE = 'playnotsofast.com';
   var LINK = 'https://' + SITE + '/';
-  var LIMIT = 180;                     // seconds for all three questions on your own: one clock, not three
+  var LIMIT = 120;                     // seconds for each question on your own: every question gets its own clock
+  var TOTAL = 3 * LIMIT;               // the longest a game of three can take
+  var SAVED_MAX = 180;                 // a result saved under the old one-clock rule can hold up to this many seconds
   var PARTY_LIMIT = 60;                // seconds per player when one phone is passed round
   var KEY = 'nsf.v4', OLD_KEY = 'daily.v3';
   var SETV = 'v10';                     // bump when the question bank changes: today's set restarts and counts never mix
@@ -20,9 +22,10 @@
 
   var EMOJI = { right: '🟢', bait: '🔴', wrong: '🔴', time: '🔴' };
   var WORD = { right: 'Correct', bait: 'Not so fast', wrong: 'Wrong', time: 'Out of time' };
-  // The whole game is three lights and one clock. A right answer turns a light green and the next
-  // question arrives by itself: green means go. Anything else turns it red and stops you, to show
-  // why: red means stop. The clock runs only while a question is on screen. Three greens is the goal.
+  // The whole game is three lights and a clock that starts again for each question. A right answer
+  // turns a light green and the next question arrives by itself: green means go. Anything else,
+  // running out of time included, turns it red and stops you, to show why: red means stop.
+  // The clock runs only while a question is on screen. Three greens is the goal.
   var LEVEL = { 1: 'Easy', 2: 'Tricky', 3: 'Hard' };
   var STEP = 270;                      // metres the road behind the screen moves on for each green light
   var FS = { right: 1, bait: 1, wrong: 1, time: 1 };   // the four verdicts
@@ -74,11 +77,11 @@
     for (i = 0; i < 3 && i < d.res.length; i++) { r = okRes(d.res[i], limit); if (!r) break; res.push(r); }
     var idx = int(d.idx, 0, 2, 0);
     if (idx > res.length) idx = res.length;          // cannot be on a question without answering the one before
-    if (idx < res.length - 1 && !res[idx + 1].skip) idx = res.length - 1;   // unless the clock ran out there and the rest were never reached
+    if (idx < res.length - 1 && !res[idx + 1].skip) idx = res.length - 1;   // unless this is an old save, from when one clock ran out and the rest were never reached
     return { idx: Math.min(2, idx), res: res, qStart: isFinite(q) && q > 0 && q < now + 60000 ? q : now, done: d.done === true && res.length === 3 };
   }
   function okDaily(d) {
-    var st = okSt(d, LIMIT);
+    var st = okSt(d, SAVED_MAX);
     if (!st || typeof d.v !== 'string' || !isFinite(d.day)) return null;
     st.v = d.v.slice(0, 8); st.day = int(d.day, 1, 1e6, 1);
     if (Array.isArray(d.field) && d.field.length === 4) st.field = d.field.map(function (x) { return int(x, 0, 1e9, 0); });
@@ -245,7 +248,7 @@
   function lamp(state, extra) { return '<i class="lt ' + state + (extra ? ' ' + extra : '') + '"></i>'; }
   function lightOf(r) { return r.f === 'right' ? 'green' : 'red'; }
   // Three lights are the goal and the score in one. now: the question being asked. lit: the one that has
-  // just changed. When the clock ran out there, the lights it took with it turn red one after another.
+  // just changed. (In a save from the old one-clock rule, the lights it took with it turn red one after another.)
   function lightsHtml(res, now, cls, lit) {
     var h = '', g = 0, k, r, out = lit >= 0 && res[lit] && res[lit].f === 'time';
     for (k = 0; k < 3; k++) {
@@ -448,9 +451,9 @@
   // Where one finished game sits among the day's: more greens first, then the faster time. Each finisher
   // adds one to a 30-second band and to a 5-second band inside it, under their number of greens; the bands
   // faster than their own say how many were quicker. Counts only: nothing here says who anyone is.
-  function placeCost(secs) { var t = Math.max(0, Math.min(LIMIT - 1, secs)); return 2 + Math.floor(t / 30) + Math.floor(t % 30 / 5); }   // requests one placing takes
+  function placeCost(secs) { var t = Math.max(0, Math.min(TOTAL - 1, secs)); return 2 + Math.floor(t / 30) + Math.floor(t % 30 / 5); }   // requests one placing takes
   function readPlace(day, greens, secs) {
-    var t = Math.max(0, Math.min(LIMIT - 1, secs)), C = Math.floor(t / 30), F = Math.floor(t % 30 / 5), base = SETV + 'd' + day + 'g' + greens + 'c', j;
+    var t = Math.max(0, Math.min(TOTAL - 1, secs)), C = Math.floor(t / 30), F = Math.floor(t % 30 / 5), base = SETV + 'd' + day + 'g' + greens + 'c', j;
     var jobs = [api('hit', base + C), api('hit', base + C + 'f' + F)];
     for (j = 0; j < C; j++) jobs.push(api('get', base + j));
     for (j = 0; j < F; j++) jobs.push(api('get', base + C + 'f' + j));
@@ -687,7 +690,7 @@
     view.innerHTML =
       '<section class="home">' +
         '<div class="hero" aria-hidden="true"><div class="sg">' + sign() + '</div></div>' +
-        '<p class="pitch">Three questions. Three minutes.<b>Get three green lights.</b></p>' +
+        '<p class="pitch">Three questions. Two minutes each.<b>Get three green lights.</b></p>' +
         lightsHtml(res, state === 'going' && !res[d.idx] ? d.idx : -1, 'mid') +
         rivalCard() +
         '<button class="btn" data-act="daily" data-enter>' + (state === 'going' ? 'Carry on' : 'Play') + '</button>' +
@@ -730,7 +733,7 @@
     if (!g) return false;
     try {
       if (g.mode === 'table') {
-        var st = okSt(g.st, LIMIT);
+        var st = okSt(g.st, SAVED_MAX);
         if (!st || !/^[A-Z0-9]{1,8}$/.test(g.code)) throw 0;
         game = { mode: 'table', code: g.code, round: int(g.round, 1, 99, 1), st: st };
         game.set = E.buildTable(game.code, game.round);
@@ -898,7 +901,7 @@
       if (i >= 2) { finish(); return; }
       st.idx = ++i; st.qStart = Date.now(); persist(); r = st.res[i];
     }
-    var q = game.set[i], budget = Math.max(0, LIMIT - spent(st, i)), last = i >= 2 || !!st.res[i + 1];
+    var q = game.set[i], budget = LIMIT, last = i >= 2 || !!st.res[i + 1];   // a fresh clock for every question
     if (r && last) { game.lastQ = i; finish(); return; }   // a refresh on the last answer: the result screen shows it
     var left = r ? Math.max(0, budget - r.secs) : timeLeft(budget, st.qStart);
     if (!fresh) setRoad(rightCount(st) * STEP);
@@ -914,7 +917,6 @@
       commit: function (res) {
         if (mode === 'daily') { var p = peek(), pd = p && p.daily; if (pd && pd.v === SETV && pd.day === day && (pd.res[i] || pd.idx !== i)) return 'stale'; }   // one guess, however many tabs
         st.res[i] = res;
-        if (res.f === 'time') for (var k = i + 1; k < 3; k++) st.res[k] = { t: '', f: 'time', secs: 0, skip: 1 };   // the clock ran out: the rest are never reached
         persist(); beat(q, res); countKind(q, res); if (mode === 'daily') askCrowd(day, i, res);
         trackAnswer(mode === 'daily' ? 'daily' : 'private', q, res, i + 1, mode === 'daily' ? { game_day: day, clock_left: Math.max(0, budget - res.secs) } : { clock_left: Math.max(0, budget - res.secs) });
       },
@@ -928,7 +930,7 @@
   function next() {   // never held up by an animation
     var st = game.st;
     if (!st.res[st.idx]) return;
-    if (st.idx >= 2 || st.res[st.idx + 1]) { finish(); return; }   // the last question, or the clock ran out
+    if (st.idx >= 2 || st.res[st.idx + 1]) { finish(); return; }   // the last question, or an old save where the clock ran out
     st.idx++; st.qStart = Date.now(); persist(); quiet = Date.now() + 200; play(); window.scrollTo(0, 0);
   }
   function finish() {
@@ -1260,7 +1262,7 @@
   function help() {
     sheet('How to play',
       '<h2 class="big">How to play</h2>' +
-      '<ul><li>Three trick questions a day, the same three for everyone.</li><li>One guess each, and three minutes for all three, on one clock.</li><li>Right: the light turns green and the next question arrives.</li><li>Wrong: the light turns red, the clock stops, and you see why.</li><li>Get three green lights.</li></ul>' +
+      '<ul><li>Three trick questions a day, the same three for everyone.</li><li>One guess each, and two minutes for each question.</li><li>Right: the light turns green and the next question arrives.</li><li>Wrong: the light turns red, the clock stops, and you see why.</li><li>Get three green lights.</li></ul>' +
       '<div class="eg"><p class="egq">A bat and a ball cost \u20AC1.10. The bat costs \u20AC1.00 more than the ball. How much is the ball?</p>' +
         eg('green', '5 cents', 'Correct. It takes a second look.') +
         eg('red', '10 cents', 'The trap: the answer that jumps out first.') +
@@ -1453,7 +1455,7 @@
     var h = readLink();
     if (h === 'numbers') numbers();
     else if (resume()) { /* back in endless mode, the party or the private round they were in */ }
-    else if (dailyState() === 'going') startDaily();   // a refresh mid-game goes back to the question, where the one clock is still running
+    else if (dailyState() === 'going') startDaily();   // a refresh mid-game goes back to the question, where that question's clock is still running
     else home();   // everyone else, new or not, starts at the front page: the goal, the lights, one button
   }
   function boot(snap) {

@@ -240,6 +240,22 @@ const verify = {
   dry(v) { const each = v.each; return Math.max(each, each, each); },
   family(v) { const kids = new Set(); for (let i = 0; i < v.s; i++) kids.add('sister' + i); for (let i = 0; i < v.s; i++) for (let j = 0; j < v.b; j++) kids.add('brother' + j); return kids.size; },
   refill(v) { let full = v.n, empty = 0, drunk = 0; while (full > 0) { full--; drunk++; empty++; if (empty === v.k) { empty = 0; full++; } } return drunk; },
+  // Added by the weekly run. Each one works the answer out a different way from the generator.
+  midnight(v) { let hour = 0; for (let i = 0; i < v.h; i++) hour = (hour + 1) % 24; return hour >= 5 && hour <= 21 ? undefined : 0; },   // step the clock on: if it is still night there is no sun to see
+  horse(v) { let cash = 0; for (const x of v.flow) cash += x; return cash; },   // a ledger: money out, money in
+  toast(v) {   // try every way of filling the pan, round by round, until everything is cooked on both sides
+    const start = new Array(v.items).fill(0).join(''), seen = new Set([start]); let layer = [start], rounds = 0;
+    while (layer.length) {
+      if (layer.some(s => /^2+$/.test(s))) return rounds * v.mins;
+      const next = [];
+      for (const s of layer) {
+        const open = []; for (let i = 0; i < s.length; i++) if (s[i] < 2) open.push(i);
+        const picks = []; (function choose(from, got) { if (got.length) picks.push(got); if (got.length === v.holds) return; for (let i = from; i < open.length; i++) choose(i + 1, got.concat(open[i])); })(0, []);
+        for (const got of picks) { const a = s.split('').map(Number); got.forEach(i => a[i]++); const k = a.join(''); if (!seen.has(k)) { seen.add(k); next.push(k); } }
+      }
+      layer = next; rounds++;
+    }
+  },
   jointwork(v) { let done = 0, t = 0; const step = 1 / 1000; while (done < 1 - 1e-9) { done += step / v.x + step / v.y; t += step; } return Math.round(t * 1000) / 1000; }
 };
 
@@ -328,12 +344,38 @@ const graded = new Set(Object.keys(E.GRADE));
 for (const k of madeKinds) if (!graded.has(k)) fail('kind has no grade: ' + k);
 for (const k of graded) if (!madeKinds.has(k)) fail('graded kind is never made: ' + k);
 for (const k of graded) for (let i = 0; i < 40; i++) { const q = E.makeKind(k, 'mk-' + i, i); if (q.kind !== k) fail('asked for ' + k + ', got ' + q.kind); }
-for (const k of graded) if (E.GRADE[k] >= 2 && E.GRADE[k] <= 4 && !kindDays[k]) fail('a daily kind never comes up in three years: ' + k);
-for (const k of Object.keys(kindDays)) if (E.GRADE[k] < 2 || E.GRADE[k] > 4) fail('a giveaway or a brutal kind appeared in a daily set: ' + k);
+for (const k of graded) if (E.GRADE[k] >= 2 && E.GRADE[k] <= 4 && !E.rested[k] && !kindDays[k]) fail('a daily kind never comes up in three years: ' + k);
+// Rested kinds: still in the bank (locked days need them), never handed out again.
+for (const k of Object.keys(E.rested)) {
+  if (!graded.has(k)) fail('a rested kind must keep its grade and its family: ' + k);
+  if (E.kindsAt(E.GRADE[k]).includes(k)) fail('a rested kind is still being handed out: ' + k);
+}
+// New kinds come in one at a time: never before their first day, and never two debuts on one day.
+{
+  const debut = {};
+  for (let day = 1; day <= 400; day++) E.planDay(day).forEach(s => { if (E.from[s[0]] && !debut[s[0]]) { debut[s[0]] = day; if (day < E.from[s[0]]) fail(s[0] + ' appeared on day ' + day + ', before its first day ' + E.from[s[0]]); } });
+  const days = Object.values(debut); if (new Set(days).size !== days.length) fail('two new kinds make their first appearance on the same day: ' + JSON.stringify(debut));
+  for (const k of Object.keys(E.from)) if (!graded.has(k)) fail('FROM names a kind that does not exist: ' + k);
+}
+// The daily bank must stay deep enough at every grade for the calendar to keep ideas weeks apart.
+for (const g of [2, 3, 4]) { const n = new Set(E.kindsAt(g).map(E.ideaOf)).size; if (n < 16) fail('grade ' + g + ' has only ' + n + ' ideas in play; it needs at least 16'); }
+const lockedTo = Math.max.apply(null, Object.keys(E.served).map(Number));
+for (let day = lockedTo + 1; day <= 1095; day++) E.planDay(day).forEach(s => { if (E.GRADE[s[0]] < 2 || E.GRADE[s[0]] > 4 || E.rested[s[0]]) fail('day ' + day + ' uses a kind that is not in the daily bank: ' + s[0]); });
 if (JSON.stringify(E.buildTable('LADS', 1).map(q => q.grade)) !== '[2,3,4]') fail('private round does not climb 2, 3, 4');
 // Days already played are locked: the calendar must hand back exactly what the table says.
 for (const d of Object.keys(E.served)) { const got = E.planDay(Number(d)); if (JSON.stringify(got) !== JSON.stringify(E.served[d])) fail('day ' + d + ' is locked but the calendar changed it'); }
-if (!E.served[E.dayNumber(new Date())] && !E.served[E.dayNumber(new Date()) - 1]) console.log('note: the locked days stop before yesterday; run node src/freeze.js before changing the bank');
+// And they must read exactly as they did: the wording and answer of every locked day are on file.
+{
+  const snap = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'served.json'), 'utf8'));
+  for (const d of Object.keys(E.served)) {
+    if (!snap[d]) { fail('day ' + d + ' is locked but its wording is not on file in served.json: run node src/freeze.js'); continue; }
+    const now = E.buildDaily(Number(d)).map(q => [q.q, q.a]);
+    if (JSON.stringify(now) !== JSON.stringify(snap[d])) fail('day ' + d + ' has already been served, and a change to the bank has altered its wording or answer. Undo that change: a question that has been played is never edited.\n   was: ' + JSON.stringify(snap[d]) + '\n   now: ' + JSON.stringify(now));
+  }
+  for (const d of Object.keys(snap)) if (!E.served[d]) fail('served.json has day ' + d + ' but SERVED does not');
+  // The lock has to reach past today in every time zone before anything else may change.
+  if (lockedTo < E.dayNumber(new Date()) + 1) fail('the locked days stop at day ' + lockedTo + ', and today is day ' + E.dayNumber(new Date()) + '. Put the bank back as it was, run node src/freeze.js, then make the change again');
+}
 // Day numbering.
 if (E.dayNumber(new Date(2026, 10, 16)) !== 1) fail('epoch day');
 if (E.dayNumber(new Date(2026, 10, 17)) !== 2) fail('day 2');

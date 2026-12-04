@@ -622,6 +622,23 @@
     return { q: 'A ' + p[0] + ' is snapped in two at a random point. On average, how many cm long is the ' + p[2] + ' piece?', suf: 'cm', a: short ? L / 4 : 3 * L / 4, baits: [L / 2], why: 'The ' + p[2] + ' piece can be anything from ' + (short ? 0 : L / 2) + ' to ' + (short ? L / 2 : L) + ' cm, and every length in that range is equally likely. Its average is the middle of the range: ' + (short ? L / 4 : 3 * L / 4) + ' cm.', v: { t: 'stick', L: L, which: p[2] } };
   });
 
+  /* ---------- Added by the weekly run (see AUTOPILOT.md). Newest last. ---------- */
+
+  fam('midnight', 1, function (r, turn) {
+    const p = walk(r, turn, [[72, 'raining'], [48, 'snowing'], [96, 'pouring rain'], [120, 'foggy']]);
+    return { q: 'It is ' + p[1] + ' in Dublin at midnight. What is the % chance of sunshine there exactly ' + p[0] + ' hours later?', suf: '%', a: 0, baits: [50], baitAbove: 0, why: p[0] + ' hours is exactly ' + (p[0] / 24) + ' days, so it is midnight again. Whatever the weather does, the sun is not up.', v: { t: 'midnight', h: p[0] } };
+  });
+
+  fam('horse', 2, function (r, turn) {
+    const p = walk(r, turn, [['a horse', 60, 10], ['a bike', 100, 20], ['a guitar', 200, 50], ['a painting', 500, 100]]), b = p[1], g = p[2];
+    return { q: 'You buy ' + p[0] + ' for ' + eur(b) + ', sell it for ' + eur(b + g) + ', buy it back for ' + eur(b + 2 * g) + ' and sell it again for ' + eur(b + 3 * g) + '. How much profit have you made?', pre: '€', a: 2 * g, baits: [g, 3 * g, 0], why: 'You paid out ' + eur(b) + ' + ' + eur(b + 2 * g) + ' = ' + eur(2 * b + 2 * g) + ' and took in ' + eur(b + g) + ' + ' + eur(b + 3 * g) + ' = ' + eur(2 * b + 4 * g) + '. Buying it back dearer feels like a loss, but it is just the start of a second deal that also makes ' + eur(g) + '.', v: { t: 'horse', flow: [-b, b + g, -(b + 2 * g), b + 3 * g] } };
+  });
+
+  fam('toast', 3, function (r, turn) {
+    const p = walk(r, turn, [['pancakes', 1], ['burgers', 2], ['steaks', 3], ['fish cakes', 4]]), t = p[1];
+    return { q: 'A pan holds 2 ' + p[0] + '. Each side takes ' + t + ' ' + pl(t, 'minute', 'minutes') + ' to cook. What is the fewest minutes it takes to cook 3 ' + p[0] + ' on both sides?', suf: 'minutes', a: 3 * t, baits: [4 * t], why: 'Six sides, two at a time, is three rounds, as long as the pan is never half empty. Cook the first sides of A and B. Then turn A and swap B for C. Then finish B and C. Three rounds of ' + t + ': ' + (3 * t) + ' minutes.', v: { t: 'toast', items: 3, holds: 2, mins: t } };
+  });
+
 
   /* ---------- Grades and sets ---------- */
 
@@ -634,16 +651,16 @@
     sumdiff: 2, siblinghalf: 2, siblingtwice: 2, corners: 2, divhalf: 2, doublinghalf: 2, queuequeue: 2, ratestime: 2, socksany: 2, till: 2,
     intervalsfloors: 2, intervalspills: 2, intervalsmonday: 2, scalingsquare: 2, scalingunits: 2,
     addup: 2, bidmas: 2, counttwo: 2, countthree: 2, countodd: 2, tunnel: 2, bogof: 2, eleven: 2, agesum: 2, glue: 2, string: 2,
-    magnify: 2, triple: 2, hourhand: 2, decimaltime: 2, combosdials: 2,
+    magnify: 2, triple: 2, hourhand: 2, decimaltime: 2, combosdials: 2, midnight: 2,
     // 3: the second. Needs a second look.
     coinsmatch: 3, compounddiscount: 3, compoundgrowth: 3, cube: 3, doublingquarter: 3, doublingtwo: 3, downup: 3, intervalslog: 3,
     matchesknockout: 3, matchessnap: 3, matchesshake: 3, pigeon: 3, pigeoncoins: 3, punch: 3, scalingpizza: 3, scalingcube: 3, selfref: 3,
     jar: 3, gridthree: 3, workrate: 3, wavg: 3, liftavg: 3, aroundpath: 3, aroundposts: 3, presale: 3, ladder: 3, weekend: 3, pctpoints: 3,
-    combosscores: 3, stepcarpet: 3, stepnotch: 3, cake: 3, eitherorcards: 3, eitherornumbers: 3,
+    combosscores: 3, stepcarpet: 3, stepnotch: 3, cake: 3, eitherorcards: 3, eitherornumbers: 3, horse: 3,
     // 4: the third. Hard, but a minute of thought gets there.
     balance: 4, clock: 4, digitsappear: 4, fly: 4, intervalsclock: 4, ratescount: 4, ratesworkers: 4, refill: 4, reverse: 4, snail: 4, speedavg: 4, cuts: 4,
     chain: 4, triangle: 4, slowclock: 4, zeros: 4, gridfour: 4, boxes: 4, brothers: 4, tyres: 4, piles: 4,
-    headstart: 4, dicestack: 4, hat: 4, bags: 4, loaves: 4, untilaboy: 4, stick: 4,
+    headstart: 4, dicestack: 4, hat: 4, bags: 4, loaves: 4, untilaboy: 4, stick: 4, toast: 4,
     // 5: most people miss these, or they need real working out. Endless mode only.
     baserate: 5, classiccable: 5, classiccards: 5, classiccoinroll: 5, classicmonty: 5, classicrope: 5, classictwokids: 5, clockopposite: 5, clockoverlap: 5,
     dilutionleave: 5, dilutionweigh: 5, lockers: 5, bridge: 5
@@ -654,7 +671,11 @@
     F.forEach(function (f) { if (kind.indexOf(f.id) === 0 && (!best || f.id.length > best.id.length)) best = f; });
     return best;
   }
-  function kindsAt(grade) { return Object.keys(GRADE).filter(function (k) { return GRADE[k] === grade; }); }
+  // Kinds taken out of play, with the reason. A rested kind is never picked for a new day, a private
+  // round, a party or endless mode, but it is still in the bank, so a locked day that used it reads
+  // exactly as it did. To retire a question, add it here: never delete its family or its grade.
+  const RESTED = {};
+  function kindsAt(grade) { return Object.keys(GRADE).filter(function (k) { return GRADE[k] === grade && !RESTED[k]; }); }
 
   // The idea behind a kind: the one trick it turns on. Two kinds with the same idea are the same
   // question in different clothes, so the calendar treats them as one and keeps them far apart.
@@ -670,9 +691,9 @@
   // The corner of maths an idea lives in. A day never takes two from the same corner.
   const CORNER = {
     percent: ['downup', 'pctbase', 'compound', 'bogof', 'pctpoints', 'dilution', 'baserate', 'triple'],
-    chance: ['coins', 'weekend', 'conditional', 'pigeonhole', 'untilaboy', 'stick'],
+    chance: ['coins', 'weekend', 'conditional', 'pigeonhole', 'untilaboy', 'stick', 'midnight'],
     average: ['wavg', 'liftavg', 'speed'],
-    rate: ['rates', 'workrate', 'dry', 'tunnel', 'fly', 'slowclock', 'doubling', 'snail', 'tyres', 'headstart', 'hat'],
+    rate: ['rates', 'workrate', 'dry', 'tunnel', 'fly', 'slowclock', 'doubling', 'snail', 'tyres', 'headstart', 'hat', 'toast'],
     gaps: ['intervals', 'count', 'around', 'minusone', 'queue', 'handshake', 'eitheror', 'combos'],
     shape: ['scaling', 'cube', 'grid', 'corners', 'triangle', 'cuts', 'fold', 'glue', 'coinroll', 'rope', 'cable', 'magnify', 'step', 'dicestack'],
     halves: ['sumdiff', 'selfref', 'jar', 'divhalf', 'sibling', 'agesum', 'brothers', 'loaves']
@@ -685,7 +706,7 @@
   const LOOKS = {
     clock: ['hourhand', 'clock', 'slowclock', 'intervalsclock'], dice: ['glue', 'dicestack'], cards: ['piles', 'eitherorcards'],
     train: ['tunnel', 'fly'], age: ['siblinghalf', 'siblingtwice', 'agesum'], sale: ['bogof', 'compounddiscount', 'presale'],
-    coin: ['pigeoncoins', 'balance', 'bags'], updown: ['downup', 'reverse']
+    coin: ['pigeoncoins', 'balance', 'bags'], updown: ['downup', 'reverse'], deal: ['till', 'horse']
   };
   const LOOK = {}, LOOK_GAP = 7, JITTER = 3, APART = 5;
   Object.keys(LOOKS).forEach(function (l) { LOOKS[l].forEach(function (k) { LOOK[k] = l; }); });
@@ -696,7 +717,8 @@
   const TIERS = [2, 3, 4];
   // Days that have already been played, exactly as they were served: [kind, seed, turn] for each slot.
   // A day in this table can never change, whatever is added to the bank later. Before changing the
-  // bank, run `node src/freeze.js` and paste in the days it prints, so nothing already live moves.
+  // bank, run `node src/freeze.js`: it adds the days up to a few days from now, as the live game
+  // serves them, so nothing already live moves. This table only ever grows.
   const SERVED = {
     1: [['socksany', 'v7-daily-1-0', 0], ['downup', 'v7-daily-1-1', 0], ['clock', 'v7-daily-1-2', 0]],
     2: [['sumdiff', 'v7-daily-2-0', 0], ['pigeon', 'v7-daily-2-1', 0], ['digitsappear', 'v7-daily-2-2', 0]],
@@ -718,10 +740,17 @@
     15: [['magnify', 'v8-daily-15-0-0', 0], ['pigeon', 'tt-pigeon-0', 0], ['hat', 'v8-daily-15-2-0', 0]],
     16: [['till', 'tt-till-2', 0], ['stepcarpet', 'v8-daily-16-1-0', 0], ['fly', 'v8-daily-16-2-0', 0]],
     17: [['bidmas', 'v8-daily-17-0-0', 0], ['selfref', 'tt-selfref-2', 0], ['cuts', 'v8-daily-17-2-0', 0]],
-    18: [['bogof', 'v8-daily-18-0-0', 0], ['liftavg', 'v8-daily-18-1-0', 0], ['digitsappear', 'tt-digitsappear-4', 0]]
+    18: [['bogof', 'v8-daily-18-0-0', 0], ['liftavg', 'v8-daily-18-1-0', 0], ['digitsappear', 'tt-digitsappear-4', 0]],
+    19: [['hourhand', 'v8-daily-19-0-0', 0], ['matchesknockout', 'v8-daily-19-1-0', 0], ['headstart', 'v8-daily-19-2-0', 0]],
+    20: [['decimaltime', 'v8-daily-20-0-0', 0], ['combosscores', 'v8-daily-20-1-0', 0], ['zeros', 'v8-daily-20-2-0', 0]],
+    21: [['glue', 'v8-daily-21-0-0', 0], ['wavg', 'v8-daily-21-1-0', 0], ['piles', 'v8-daily-21-2-0', 0]],
+    22: [['eleven', 'v8-daily-22-0-0', 0], ['cube', 'v8-daily-22-1-0', 0], ['untilaboy', 'v8-daily-22-2-0', 0]]
   };
   const PINNED = { 12: 1, 13: 1, 14: 1, 15: 1, 16: 1, 17: 1, 18: 1 };   // days set by hand, exempt from the no-early-return rules
   const SEEN = { 3: ['pctbase'] };   // an idea some players met on day 3, before that day's set was replaced
+  // The first day a new kind may appear in the daily three. New kinds are spaced two days apart, so
+  // no day ever carries two questions that have not been played before.
+  const FROM = { horse: 23, toast: 25, midnight: 27 };
   const plan = { days: [], lastIdea: {}, lastKind: {}, lastLook: {}, uses: {}, said: {} };
   function planDay(day) {
     while (plan.days.length < day) {
@@ -741,6 +770,7 @@
       TIERS.forEach(function (grade) {
         let best = null, top = -1, alike = null, alikeTop = -1, spare = null, spareTop = -1;
         kindsAt(grade).forEach(function (k) {
+          if (FROM[k] > d) return;   // not out yet
           const idea = ideaOf(k), c = DOMAIN[idea], look = LOOK[k];
           // Days since the idea was last out, nudged by up to JITTER days so the order is not the same
           // every time round the bank, then days since this very kind.
@@ -795,8 +825,10 @@
   }
   // A day is one question from each of grades 2, 3 and 4, in that order. The count of earlier
   // outings picks the variant, so a kind that returns brings its next story, not the last one.
+  // The label a player sees comes from the slot, not from the kind's grade today, so re-grading a kind
+  // later never changes how a day that has already been played reads.
   function buildDaily(day) {
-    return planDay(Math.max(1, day)).map(function (s) { return makeKind(s[0], s[1], s[2]); });
+    return planDay(Math.max(1, day)).map(function (s, i) { const q = makeKind(s[0], s[1], s[2]); q.grade = TIERS[i]; q.level = i + 1; return q; });
   }
   // A drawn set, for private rounds and party games: one kind per grade asked for, no idea twice,
   // no two from one corner of maths while there is a choice. An idea with many skins gets no extra chances.
@@ -854,7 +886,7 @@
     return q.pre + num(v) + (suf ? (tight ? '' : ' ') + suf : '');
   }
 
-  const api = { planDay: planDay, served: SERVED, pinned: PINNED, families: F, GRADE: GRADE, kindsAt: kindsAt, makeKind: makeKind, buildDaily: buildDaily, buildTable: buildTable, buildParty: buildParty, ideaOf: ideaOf, domainOf: domainOf, nextKind: nextKind, kinds: kinds, dayNumber: dayNumber, judge: judge, hasBait: hasBait, show: show, num: num, ord: ord, rngFrom: rngFrom, make: make };
+  const api = { planDay: planDay, served: SERVED, pinned: PINNED, rested: RESTED, from: FROM, families: F, GRADE: GRADE, kindsAt: kindsAt, makeKind: makeKind, buildDaily: buildDaily, buildTable: buildTable, buildParty: buildParty, ideaOf: ideaOf, domainOf: domainOf, nextKind: nextKind, kinds: kinds, dayNumber: dayNumber, judge: judge, hasBait: hasBait, show: show, num: num, ord: ord, rngFrom: rngFrom, make: make };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.BaitEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

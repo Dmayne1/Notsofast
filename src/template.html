@@ -117,7 +117,6 @@ main { flex: 1; display: flex; flex-direction: column; }
 .hud.low .clock { color: #ff5a4d; }
 .hud.low .fuse i { background: #ff4133; box-shadow: 0 0 10px rgba(255, 65, 51, 0.6); }
 .hud.low .fuse b { background: radial-gradient(circle, #fff 0, #fff 22%, #ff4133 44%, rgba(255, 65, 51, 0) 72%); box-shadow: 0 0 16px 4px rgba(255, 65, 51, 0.85); }
-.hud.low .lt.off { animation: warn 0.6s steps(1) infinite; }
 .hud.low .lt.now { animation: warnnow 0.6s steps(1) infinite; }
 /* stopped: the clock keeps its place and shows it is paused */
 .hud.stopped .clock { color: rgba(243, 243, 241, 0.5); }
@@ -408,7 +407,7 @@ body.desk .foot { margin-top: 26px; }
   .read { height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .read.shake, .read.pop .v, .read.locking, .hero .sg, .say, .fuse b, .hud.low .lt.off, .hud.low .lt.now, .read .ph::before, .read .v b::after, .lt.now, .lt.lit, .lights.big.fresh .lt, .prow.show .lt { animation: none; }
+  .read.shake, .read.pop .v, .read.locking, .hero .sg, .say, .fuse b, .hud.low .lt.now, .read .ph::before, .read .v b::after, .lt.now, .lt.lit, .lights.big.fresh .lt, .prow.show .lt { animation: none; }
   .fuse i, .fuse b { transition: none; }
 }
 </style>
