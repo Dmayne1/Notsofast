@@ -110,7 +110,7 @@ async def screen(p):
                sheetText: document.getElementById('veil').innerText, btns: [...v.querySelectorAll('button')].map(b => b.textContent) }; }""")
 
 async def today_set(p):
-    return await p.evaluate("() => { const E = window.BaitEngine; return E.buildDaily(E.dayNumber(new Date())).map(q => ({ a: q.a, baits: q.baits, q: q.q, why: q.why, shown: E.show(q, q.a) })); }")
+    return await p.evaluate("() => { const E = window.BaitEngine; return E.buildDaily(E.dayNumber(new Date())).map(q => ({ a: q.a, baits: q.baits, q: q.q, why: q.why, shown: E.show(q, q.a), over: typeof q.baitAbove === 'number' })); }")
 
 async def wrong_for(p, q):
     """A number that is neither the answer nor a trap."""
@@ -888,7 +888,8 @@ async def analytics(b):
         names = [e[0] for e in ev]
         check('one day of play is one clean run of events', names == ['game_start', 'question_answered', 'question_answered', 'question_answered', 'game_finish', 'share', 'answers_opened'], names)
         ans = [e[1] for e in ev if e[0] == 'question_answered']
-        want = ['right', 'trap' if qs[1]['baits'] else 'wrong', 'wrong']
+        # A few questions count every number above the answer as the trap (a % chance that is really 0, say), so a wild guess reads as the trap there.
+        want = ['right', 'trap' if qs[1]['baits'] or qs[1]['over'] else 'wrong', 'trap' if qs[2]['over'] else 'wrong']
         check('each answer says which question, how hard, and how it went',
               [a['slot'] for a in ans] == [1, 2, 3] and [a['grade'] for a in ans] == [2, 3, 4] and [a['level'] for a in ans] == ['Easy', 'Tricky', 'Hard'] and [a['verdict'] for a in ans] == want
               and all(re.match(r'^[a-z0-9]+$', a['kind']) and a['mode'] == 'daily' and isinstance(a['secs'], int) for a in ans), ans)
