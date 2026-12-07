@@ -256,6 +256,23 @@ const verify = {
       layer = next; rounds++;
     }
   },
+  tenths(v) { let cells = 0; for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) if (i < v.x && j < v.y) cells++; return cells / 100; },   // a square of 100 small squares: shade x columns and y rows, count the squares shaded twice
+  overlap(v) {   // 100 of them: try every size the group with both could be, smallest first, and take the first that fits
+    for (let both = 0; both <= 100; both++) { const onlyA = v.a - both, onlyB = v.b - both, neither = 100 - both - onlyA - onlyB; if (onlyA >= 0 && onlyB >= 0 && neither >= 0) return both; }
+  },
+  ferry(v) {   // every way of loading the boat, crossing by crossing, until nobody is left on the near bank
+    const start = v.people + 'n', seen = new Set([start]); let layer = [[v.people, 'n']], trips = 0;
+    while (layer.length) {
+      if (layer.some(s => s[0] === 0)) return trips;
+      const next = [];
+      for (const s of layer) for (let k = 1; k <= v.holds; k++) {
+        const near = s[1] === 'n' ? s[0] - k : s[0] + k, side = s[1] === 'n' ? 'f' : 'n';
+        if (near < 0 || near > v.people || seen.has(near + side)) continue;
+        seen.add(near + side); next.push([near, side]);
+      }
+      layer = next; trips++;
+    }
+  },
   jointwork(v) { let done = 0, t = 0; const step = 1 / 1000; while (done < 1 - 1e-9) { done += step / v.x + step / v.y; t += step; } return Math.round(t * 1000) / 1000; }
 };
 

@@ -639,6 +639,26 @@
     return { q: 'A pan holds 2 ' + p[0] + '. Each side takes ' + t + ' ' + pl(t, 'minute', 'minutes') + ' to cook. What is the fewest minutes it takes to cook 3 ' + p[0] + ' on both sides?', suf: 'minutes', a: 3 * t, baits: [4 * t], why: 'Six sides, two at a time, is three rounds, as long as the pan is never half empty. Cook the first sides of A and B. Then turn A and swap B for C. Then finish B and C. Three rounds of ' + t + ': ' + (3 * t) + ' minutes.', v: { t: 'toast', items: 3, holds: 2, mins: t } };
   });
 
+  fam('tenths', 1, function (r, turn) {
+    const p = walk(r, turn, [[2, 4], [3, 3], [1, 5], [2, 3]]), x = p[0], y = p[1];
+    return { q: 'What is ' + num(x / 10) + ' × ' + num(y / 10) + '?', a: x * y / 100, baits: [x * y / 10, x * y], why: 'It is ' + num(x / 10) + ' of ' + num(y / 10) + ', so it has to be smaller than ' + num(y / 10) + '. Tenths times tenths are hundredths: ' + x + ' × ' + y + ' = ' + (x * y) + ' hundredths, which is ' + num(x * y / 100) + '.', v: { t: 'tenths', x: x, y: y } };
+  });
+
+  fam('overlap', 3, function (r, turn) {
+    const p = walk(r, turn, [
+      ['In one town', 'homes', 70, 'have a dog', 'have no dog', 60, 'have a cat', 'has a cat', 'have both'],
+      ['In one school', 'pupils', 80, 'play football', 'play no football', 70, 'play tennis', 'plays tennis', 'play both'],
+      ['At one wedding', 'guests', 90, 'eat cake', 'eat no cake', 80, 'dance', 'dances', 'do both'],
+      ['In one office', 'staff', 60, 'drink tea', 'drink no tea', 50, 'drink coffee', 'drinks coffee', 'drink both']
+    ]), a = p[2], b = p[5], both = a + b - 100;
+    return { q: p[0] + ', ' + a + '% of ' + p[1] + ' ' + p[3] + ' and ' + b + '% of ' + p[1] + ' ' + p[6] + '. What is the smallest % of ' + p[1] + ' that could ' + p[8] + '?', suf: '%', a: both, baits: [a * b / 100, b, 0, a - b], why: 'Only ' + (100 - a) + '% of ' + p[1] + ' ' + p[4] + '. Even if every one of those ' + p[7] + ', that is only ' + (100 - a) + '%. The rest of the ' + b + '%, which is ' + both + '%, must ' + p[8] + '.', v: { t: 'overlap', a: a, b: b } };
+  });
+
+  fam('ferry', 2, function (r, turn) {
+    const p = walk(r, turn, [[4, 'friends', 'river'], [5, 'hikers', 'lake'], [6, 'scouts', 'river'], [3, 'explorers', 'lake']]), n = p[0];
+    return { q: n + ' ' + p[1] + ' need to cross a ' + p[2] + '. Their rowing boat holds only 2 people. What is the fewest one-way crossings the boat has to make before all ' + n + ' are across?', suf: 'crossings', a: 2 * n - 3, baits: [Math.ceil(n / 2), 2 * Math.ceil(n / 2) - 1], why: 'Somebody has to row the boat back each time, so every trip over and back leaves just one more person on the far side. ' + (n - 2) + ' ' + pl(n - 2, 'trip', 'trips') + ' over and back, then a last crossing with two: ' + (2 * n - 3) + '.', v: { t: 'ferry', people: n, holds: 2 } };
+  });
+
 
   /* ---------- Grades and sets ---------- */
 
@@ -651,16 +671,16 @@
     sumdiff: 2, siblinghalf: 2, siblingtwice: 2, corners: 2, divhalf: 2, doublinghalf: 2, queuequeue: 2, ratestime: 2, socksany: 2, till: 2,
     intervalsfloors: 2, intervalspills: 2, intervalsmonday: 2, scalingsquare: 2, scalingunits: 2,
     addup: 2, bidmas: 2, counttwo: 2, countthree: 2, countodd: 2, tunnel: 2, bogof: 2, eleven: 2, agesum: 2, glue: 2, string: 2,
-    magnify: 2, triple: 2, hourhand: 2, decimaltime: 2, combosdials: 2, midnight: 2,
+    magnify: 2, triple: 2, hourhand: 2, decimaltime: 2, combosdials: 2, midnight: 2, tenths: 2,
     // 3: the second. Needs a second look.
     coinsmatch: 3, compounddiscount: 3, compoundgrowth: 3, cube: 3, doublingquarter: 3, doublingtwo: 3, downup: 3, intervalslog: 3,
     matchesknockout: 3, matchessnap: 3, matchesshake: 3, pigeon: 3, pigeoncoins: 3, punch: 3, scalingpizza: 3, scalingcube: 3, selfref: 3,
     jar: 3, gridthree: 3, workrate: 3, wavg: 3, liftavg: 3, aroundpath: 3, aroundposts: 3, presale: 3, ladder: 3, weekend: 3, pctpoints: 3,
-    combosscores: 3, stepcarpet: 3, stepnotch: 3, cake: 3, eitherorcards: 3, eitherornumbers: 3, horse: 3,
+    combosscores: 3, stepcarpet: 3, stepnotch: 3, cake: 3, eitherorcards: 3, eitherornumbers: 3, horse: 3, ferry: 3,
     // 4: the third. Hard, but a minute of thought gets there.
     balance: 4, clock: 4, digitsappear: 4, fly: 4, intervalsclock: 4, ratescount: 4, ratesworkers: 4, refill: 4, reverse: 4, snail: 4, speedavg: 4, cuts: 4,
     chain: 4, triangle: 4, slowclock: 4, zeros: 4, gridfour: 4, boxes: 4, brothers: 4, tyres: 4, piles: 4,
-    headstart: 4, dicestack: 4, hat: 4, bags: 4, loaves: 4, untilaboy: 4, stick: 4, toast: 4,
+    headstart: 4, dicestack: 4, hat: 4, bags: 4, loaves: 4, untilaboy: 4, stick: 4, toast: 4, overlap: 4,
     // 5: most people miss these, or they need real working out. Endless mode only.
     baserate: 5, classiccable: 5, classiccards: 5, classiccoinroll: 5, classicmonty: 5, classicrope: 5, classictwokids: 5, clockopposite: 5, clockoverlap: 5,
     dilutionleave: 5, dilutionweigh: 5, lockers: 5, bridge: 5
@@ -693,8 +713,8 @@
     percent: ['downup', 'pctbase', 'compound', 'bogof', 'pctpoints', 'dilution', 'baserate', 'triple'],
     chance: ['coins', 'weekend', 'conditional', 'pigeonhole', 'untilaboy', 'stick', 'midnight'],
     average: ['wavg', 'liftavg', 'speed'],
-    rate: ['rates', 'workrate', 'dry', 'tunnel', 'fly', 'slowclock', 'doubling', 'snail', 'tyres', 'headstart', 'hat', 'toast'],
-    gaps: ['intervals', 'count', 'around', 'minusone', 'queue', 'handshake', 'eitheror', 'combos'],
+    rate: ['rates', 'workrate', 'dry', 'tunnel', 'fly', 'slowclock', 'doubling', 'snail', 'tyres', 'headstart', 'hat', 'toast', 'ferry'],
+    gaps: ['intervals', 'count', 'around', 'minusone', 'queue', 'handshake', 'eitheror', 'combos', 'overlap'],
     shape: ['scaling', 'cube', 'grid', 'corners', 'triangle', 'cuts', 'fold', 'glue', 'coinroll', 'rope', 'cable', 'magnify', 'step', 'dicestack'],
     halves: ['sumdiff', 'selfref', 'jar', 'divhalf', 'sibling', 'agesum', 'brothers', 'loaves']
   };
@@ -706,7 +726,8 @@
   const LOOKS = {
     clock: ['hourhand', 'clock', 'slowclock', 'intervalsclock'], dice: ['glue', 'dicestack'], cards: ['piles', 'eitherorcards'],
     train: ['tunnel', 'fly'], age: ['siblinghalf', 'siblingtwice', 'agesum'], sale: ['bogof', 'compounddiscount', 'presale'],
-    coin: ['pigeoncoins', 'balance', 'bags'], updown: ['downup', 'reverse'], deal: ['till', 'horse']
+    coin: ['pigeoncoins', 'balance', 'bags'], updown: ['downup', 'reverse'], deal: ['till', 'horse'],
+    holds: ['toast', 'ferry'], sum: ['bidmas', 'divhalf', 'tenths']
   };
   const LOOK = {}, LOOK_GAP = 7, JITTER = 3, APART = 5;
   Object.keys(LOOKS).forEach(function (l) { LOOKS[l].forEach(function (k) { LOOK[k] = l; }); });
@@ -753,7 +774,7 @@
   const SEEN = { 3: ['pctbase'] };   // an idea some players met on day 3, before that day's set was replaced
   // The first day a new kind may appear in the daily three. New kinds are spaced two days apart, so
   // no day ever carries two questions that have not been played before.
-  const FROM = { horse: 23, toast: 25, midnight: 27 };
+  const FROM = { horse: 23, toast: 25, midnight: 27, tenths: 26, overlap: 28, ferry: 30 };
   const plan = { days: [], lastIdea: {}, lastKind: {}, lastLook: {}, uses: {}, said: {} };
   function planDay(day) {
     while (plan.days.length < day) {
