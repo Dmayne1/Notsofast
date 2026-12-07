@@ -744,7 +744,10 @@
     19: [['hourhand', 'v8-daily-19-0-0', 0], ['matchesknockout', 'v8-daily-19-1-0', 0], ['headstart', 'v8-daily-19-2-0', 0]],
     20: [['decimaltime', 'v8-daily-20-0-0', 0], ['combosscores', 'v8-daily-20-1-0', 0], ['zeros', 'v8-daily-20-2-0', 0]],
     21: [['glue', 'v8-daily-21-0-0', 0], ['wavg', 'v8-daily-21-1-0', 0], ['piles', 'v8-daily-21-2-0', 0]],
-    22: [['eleven', 'v8-daily-22-0-0', 0], ['cube', 'v8-daily-22-1-0', 0], ['untilaboy', 'v8-daily-22-2-0', 0]]
+    22: [['eleven', 'v8-daily-22-0-0', 0], ['cube', 'v8-daily-22-1-0', 0], ['untilaboy', 'v8-daily-22-2-0', 0]],
+    23: [['siblinghalf', 'v8-daily-23-0-0', 0], ['horse', 'v8-daily-23-1-0', 0], ['triangle', 'v8-daily-23-2-0', 0]],
+    24: [['queuequeue', 'v8-daily-24-0-0', 0], ['downup', 'v8-daily-24-1-0', 1], ['gridfour', 'v8-daily-24-2-0', 0]],
+    25: [['corners', 'v8-daily-25-0-0', 0], ['presale', 'v8-daily-25-1-0', 0], ['toast', 'v8-daily-25-2-0', 0]]
   };
   const PINNED = { 12: 1, 13: 1, 14: 1, 15: 1, 16: 1, 17: 1, 18: 1 };   // days set by hand, exempt from the no-early-return rules
   const SEEN = { 3: ['pctbase'] };   // an idea some players met on day 3, before that day's set was replaced
