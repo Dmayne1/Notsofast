@@ -15,6 +15,7 @@ Newest first.
 - Every existing family was compared with the last commit over 49,800 questions: no wording, answer, trap or grade changed.
 - Tests: `node src/test.js` all passed (344,000 questions checked).
 - `python3 src/journeys.py`: 215 checks, 1 failed, and it fails the same way on the build that was already live, so it is not from this run. Today's third question (day 22, locked) counts every number except the answer as its trap, and the check "each answer says which question, how hard, and how it went" types 987 and expects a plain wrong. The same will happen on any day whose third question is `untilaboy` or `triangle` (days 23, 46 and 49 are next). Run again with the browser's calendar moved on to day 28, the first day with a new question: 215 checks, 0 failed, including typing 0.08 on the keypad. Shipped on that evidence. `journeys.py` was left alone: fixing the check is a job for a person.
+- Deploy: GitHub reports the Pages deployment of this run's commit as a success, and `index.html` on gh-pages is the new build. The run could not open https://playnotsofast.com itself (no route to the site from where it runs), so that last look was skipped.
 - Left for another week from the idea list: the bookworm (hangs on how books stand on a shelf), two cars one hour before they meet (no single wrong answer to fall for), the circle with 4 opposite 13, and the coin that has landed heads five times.
 
 ## 4 December 2026 (day 19): set up, and the first run by hand
