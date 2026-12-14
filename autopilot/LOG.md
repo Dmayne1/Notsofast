@@ -2,6 +2,21 @@
 
 Newest first.
 
+## 14 December 2026 (day 29): weekly run
+
+- Locked days 26 to 32 (`Lock days through 32`, committed on its own before anything else changed). Tests passed on the lock alone.
+- Live numbers read from PostHog (daily answers, last 90 days): 148 answers in all, and the busiest kind has 8. No kind has the 40 answers needed to act, so no grade changes, no rests and no new trap answers.
+- New questions, one for each grade:
+  - `share`, grade 3, may appear from day 33 (the calendar first uses it on day 34, the day after `ferry` makes its own first appearance): "A drink is 10% juice. You pour in more juice until it contains 3 times as much juice as before. What % juice is it now?" Answer 25%. The trap is 30%.
+  - `calendar`, grade 2, from day 35 (first used on day 35): "What is the most Mondays there can be in one year?" Answer 53. The trap is 52.
+  - `drawtwo`, grade 4, from day 37 (first used on day 37): "A bag holds 2 red sweets and 2 green sweets. You take 2 without looking. The chance they are the same colour is 1 in what?" Answer 1 in 3. The trap is 1 in 2.
+  - Corners and looks: `share` sits in the percent corner and shares a look with `triple`; `calendar` sits in the gaps corner and shares a look with `intervalsmonday`; `drawtwo` sits in the chance corner and shares a look with `coinsmatch`. The draw was written with sweets, marbles, cards and chocolates, not socks, to keep it clear of the sock drawer question.
+- Cold check: a separate solver, given only the text of all twelve variants, reached every answer. A second reader looking for other readings called nine clean and flagged three `share` wordings ("4 times as many of them" could be read as four times as many as the others) and, softly, "match" for the cards. All four were tightened ("as before" in every `share` wording; "2 aces or 2 kings" for the cards) and the final twelve texts were checked cold again by a fresh solver: every answer the same, every wording called clean.
+- Every existing family was compared with the last commit over 68,800 questions, and all 32 locked days were rebuilt: no wording, answer, trap or grade changed.
+- Tests: `node src/test.js` all passed (356,000 questions checked). `python3 src/journeys.py`: 215 checks, 0 failed.
+- Not from the idea list this week. The gambler's coin and the circle with 4 opposite 13 were weighed and left: for the coin, the obvious answer is the right one for most people, and the circle has no single wrong answer to fall for. The bookworm and the two cars stay out for the reasons given last week. The idea list is now used up; this week's three came from outside it.
+- Housekeeping: the run had no tool for attaching the repository, but the session already started in a fresh checkout of it with push access, level with `origin/main`, so the run went ahead from there.
+
 ## 7 December 2026 (day 22): weekly run
 
 - Locked days 23 to 25 (`Lock days through 25`, committed on its own before anything else changed).

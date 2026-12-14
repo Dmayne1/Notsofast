@@ -273,6 +273,15 @@ const verify = {
       layer = next; trips++;
     }
   },
+  share(v) {   // 100 of them in a row: add one more of the part at a time until there are k times as many, then count
+    const all = []; for (let i = 0; i < 100; i++) all.push(i < v.was ? 1 : 0);
+    let have = v.was; while (have < v.k * v.was) { all.push(1); have++; }
+    return all.filter(Boolean).length / all.length * 100; },
+  calendar(v) {   // lay the days out from every possible starting weekday and count how often day 0 of the week comes up
+    let most = 0; for (const span of v.spans) for (let start = 0; start < 7; start++) { let c = 0; for (let d = 0; d < span; d++) if ((start + d) % 7 === 0) c++; most = Math.max(most, c); } return most; },
+  drawtwo(v) {   // every pair that could be drawn: how many pairs for each one that matches
+    const items = []; for (let s = 0; s < v.sorts; s++) for (let i = 0; i < v.each; i++) items.push(s);
+    let pairs = 0, same = 0; for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) { pairs++; if (items[i] === items[j]) same++; } return pairs / same; },
   jointwork(v) { let done = 0, t = 0; const step = 1 / 1000; while (done < 1 - 1e-9) { done += step / v.x + step / v.y; t += step; } return Math.round(t * 1000) / 1000; }
 };
 

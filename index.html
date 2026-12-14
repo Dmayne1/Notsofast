@@ -1098,6 +1098,36 @@ body.desk .foot { margin-top: 26px; }
     return { q: n + ' ' + p[1] + ' need to cross a ' + p[2] + '. Their rowing boat holds only 2 people. What is the fewest one-way crossings the boat has to make before all ' + n + ' are across?', suf: 'crossings', a: 2 * n - 3, baits: [Math.ceil(n / 2), 2 * Math.ceil(n / 2) - 1], why: 'Somebody has to row the boat back each time, so every trip over and back leaves just one more person on the far side. ' + (n - 2) + ' ' + pl(n - 2, 'trip', 'trips') + ' over and back, then a last crossing with two: ' + (2 * n - 3) + '.', v: { t: 'ferry', people: n, holds: 2 } };
   });
 
+  fam('share', 2, function (r, turn) {
+    const p = walk(r, turn, [
+      ['A drink is 10% juice. You pour in more juice until it contains 3 times as much juice as before. What % juice is it now?', 10, 3, 'ml of drink', 'ml of juice', 'ml of everything else'],
+      ['20% of a crowd are away fans. More away fans arrive until there are 4 times as many away fans as before, and nobody else comes or goes. What % of the crowd are away fans now?', 20, 4, 'people', 'away fans', 'others'],
+      ['A choir is 25% men. More men join until it has 3 times as many men as before, and nobody else joins or leaves. What % of the choir are men now?', 25, 3, 'singers', 'men', 'others'],
+      ['10% of the fish in a pond are goldfish. You add goldfish until there are 6 times as many goldfish as before, and no other fish come or go. What % of the fish are goldfish now?', 10, 6, 'fish', 'goldfish', 'others']
+    ]), was = p[1], k = p[2], now = k * was, whole = 100 - was + now;
+    return { q: p[0], suf: '%', a: now * 100 / whole, baits: [now], why: 'Start with 100 ' + p[3] + ': ' + was + ' ' + p[4] + ' and ' + (100 - was) + ' ' + p[5] + '. Now there are ' + now + ' ' + p[4] + ', but ' + whole + ' ' + p[3] + ' in all, because the whole has grown too. ' + now + ' out of ' + whole + ' is ' + (now * 100 / whole) + '%.', v: { t: 'share', was: was, k: k } };
+  });
+
+  fam('calendar', 1, function (r, turn) {
+    const p = walk(r, turn, [
+      ['Mondays', 'one year', [365, 366], '52 weeks is only 364 days. A year has 1 day more than that, or 2 in a leap year, and the weekday that lands there comes round a 53rd time. In some years that weekday is Monday.'],
+      ['Fridays', 'one month', [28, 29, 30, 31], '4 weeks is only 28 days. A month of 31 days has 3 more, and the weekdays that land on those come round a 5th time. In some months one of them is Friday.'],
+      ['Sundays', '50 days in a row', [50], '7 weeks is only 49 days. Day 50 lands on the same weekday as day 1, so that weekday comes round an 8th time. If day 1 is a Sunday, that makes 8 Sundays.'],
+      ['Saturdays', '22 days in a row', [22], '3 weeks is only 21 days. Day 22 lands on the same weekday as day 1, so that weekday comes round a 4th time. If day 1 is a Saturday, that makes 4 Saturdays.']
+    ]), longest = Math.max.apply(null, p[2]), weeks = Math.floor(longest / 7);
+    return { q: 'What is the most ' + p[0] + ' there can be in ' + p[1] + '?', suf: p[0], a: weeks + (longest % 7 ? 1 : 0), baits: [weeks], why: p[3], v: { t: 'calendar', spans: p[2] } };
+  });
+
+  fam('drawtwo', 3, function (r, turn) {
+    const p = walk(r, turn, [
+      ['A bag holds 2 red sweets and 2 green sweets. You take 2 without looking. The chance they are the same colour is 1 in what?', 2, 'sweet'],
+      ['A bag holds 2 red, 2 blue and 2 green marbles. You take 2 without looking. The chance they are the same colour is 1 in what?', 3, 'marble'],
+      ['Four cards lie face down: 2 aces and 2 kings. You turn over 2 of them. The chance they are 2 aces or 2 kings is 1 in what?', 2, 'card'],
+      ['A box holds 8 chocolates: 2 each of 4 flavours. You take 2 without looking. The chance they are the same flavour is 1 in what?', 4, 'chocolate']
+    ]), sorts = p[1], left = 2 * sorts - 1;
+    return { q: p[0], pre: '1 in ', a: left, baits: [sorts, sorts * sorts, 2 * sorts], why: 'Whatever the first ' + p[2] + ' is, ' + left + ' are left and only 1 of them matches it. It feels like 1 in ' + sorts + ', but the first ' + p[2] + ' has already used up one of its own kind.', v: { t: 'drawtwo', sorts: sorts, each: 2 } };
+  });
+
 
   /* ---------- Grades and sets ---------- */
 
@@ -1110,16 +1140,16 @@ body.desk .foot { margin-top: 26px; }
     sumdiff: 2, siblinghalf: 2, siblingtwice: 2, corners: 2, divhalf: 2, doublinghalf: 2, queuequeue: 2, ratestime: 2, socksany: 2, till: 2,
     intervalsfloors: 2, intervalspills: 2, intervalsmonday: 2, scalingsquare: 2, scalingunits: 2,
     addup: 2, bidmas: 2, counttwo: 2, countthree: 2, countodd: 2, tunnel: 2, bogof: 2, eleven: 2, agesum: 2, glue: 2, string: 2,
-    magnify: 2, triple: 2, hourhand: 2, decimaltime: 2, combosdials: 2, midnight: 2, tenths: 2,
+    magnify: 2, triple: 2, hourhand: 2, decimaltime: 2, combosdials: 2, midnight: 2, tenths: 2, calendar: 2,
     // 3: the second. Needs a second look.
     coinsmatch: 3, compounddiscount: 3, compoundgrowth: 3, cube: 3, doublingquarter: 3, doublingtwo: 3, downup: 3, intervalslog: 3,
     matchesknockout: 3, matchessnap: 3, matchesshake: 3, pigeon: 3, pigeoncoins: 3, punch: 3, scalingpizza: 3, scalingcube: 3, selfref: 3,
     jar: 3, gridthree: 3, workrate: 3, wavg: 3, liftavg: 3, aroundpath: 3, aroundposts: 3, presale: 3, ladder: 3, weekend: 3, pctpoints: 3,
-    combosscores: 3, stepcarpet: 3, stepnotch: 3, cake: 3, eitherorcards: 3, eitherornumbers: 3, horse: 3, ferry: 3,
+    combosscores: 3, stepcarpet: 3, stepnotch: 3, cake: 3, eitherorcards: 3, eitherornumbers: 3, horse: 3, ferry: 3, share: 3,
     // 4: the third. Hard, but a minute of thought gets there.
     balance: 4, clock: 4, digitsappear: 4, fly: 4, intervalsclock: 4, ratescount: 4, ratesworkers: 4, refill: 4, reverse: 4, snail: 4, speedavg: 4, cuts: 4,
     chain: 4, triangle: 4, slowclock: 4, zeros: 4, gridfour: 4, boxes: 4, brothers: 4, tyres: 4, piles: 4,
-    headstart: 4, dicestack: 4, hat: 4, bags: 4, loaves: 4, untilaboy: 4, stick: 4, toast: 4, overlap: 4,
+    headstart: 4, dicestack: 4, hat: 4, bags: 4, loaves: 4, untilaboy: 4, stick: 4, toast: 4, overlap: 4, drawtwo: 4,
     // 5: most people miss these, or they need real working out. Endless mode only.
     baserate: 5, classiccable: 5, classiccards: 5, classiccoinroll: 5, classicmonty: 5, classicrope: 5, classictwokids: 5, clockopposite: 5, clockoverlap: 5,
     dilutionleave: 5, dilutionweigh: 5, lockers: 5, bridge: 5
@@ -1149,11 +1179,11 @@ body.desk .foot { margin-top: 26px; }
   function ideaOf(kind) { return IDEA[kind] || (IDEA[kind] = famOf(kind).id); }
   // The corner of maths an idea lives in. A day never takes two from the same corner.
   const CORNER = {
-    percent: ['downup', 'pctbase', 'compound', 'bogof', 'pctpoints', 'dilution', 'baserate', 'triple'],
-    chance: ['coins', 'weekend', 'conditional', 'pigeonhole', 'untilaboy', 'stick', 'midnight'],
+    percent: ['downup', 'pctbase', 'compound', 'bogof', 'pctpoints', 'dilution', 'baserate', 'triple', 'share'],
+    chance: ['coins', 'weekend', 'conditional', 'pigeonhole', 'untilaboy', 'stick', 'midnight', 'drawtwo'],
     average: ['wavg', 'liftavg', 'speed'],
     rate: ['rates', 'workrate', 'dry', 'tunnel', 'fly', 'slowclock', 'doubling', 'snail', 'tyres', 'headstart', 'hat', 'toast', 'ferry'],
-    gaps: ['intervals', 'count', 'around', 'minusone', 'queue', 'handshake', 'eitheror', 'combos', 'overlap'],
+    gaps: ['intervals', 'count', 'around', 'minusone', 'queue', 'handshake', 'eitheror', 'combos', 'overlap', 'calendar'],
     shape: ['scaling', 'cube', 'grid', 'corners', 'triangle', 'cuts', 'fold', 'glue', 'coinroll', 'rope', 'cable', 'magnify', 'step', 'dicestack'],
     halves: ['sumdiff', 'selfref', 'jar', 'divhalf', 'sibling', 'agesum', 'brothers', 'loaves']
   };
@@ -1166,7 +1196,8 @@ body.desk .foot { margin-top: 26px; }
     clock: ['hourhand', 'clock', 'slowclock', 'intervalsclock'], dice: ['glue', 'dicestack'], cards: ['piles', 'eitherorcards'],
     train: ['tunnel', 'fly'], age: ['siblinghalf', 'siblingtwice', 'agesum'], sale: ['bogof', 'compounddiscount', 'presale'],
     coin: ['pigeoncoins', 'balance', 'bags'], updown: ['downup', 'reverse'], deal: ['till', 'horse'],
-    holds: ['toast', 'ferry'], sum: ['bidmas', 'divhalf', 'tenths']
+    holds: ['toast', 'ferry'], sum: ['bidmas', 'divhalf', 'tenths'],
+    times: ['triple', 'share'], week: ['intervalsmonday', 'calendar'], match: ['coinsmatch', 'drawtwo']
   };
   const LOOK = {}, LOOK_GAP = 7, JITTER = 3, APART = 5;
   Object.keys(LOOKS).forEach(function (l) { LOOKS[l].forEach(function (k) { LOOK[k] = l; }); });
@@ -1207,13 +1238,20 @@ body.desk .foot { margin-top: 26px; }
     22: [['eleven', 'v8-daily-22-0-0', 0], ['cube', 'v8-daily-22-1-0', 0], ['untilaboy', 'v8-daily-22-2-0', 0]],
     23: [['siblinghalf', 'v8-daily-23-0-0', 0], ['horse', 'v8-daily-23-1-0', 0], ['triangle', 'v8-daily-23-2-0', 0]],
     24: [['queuequeue', 'v8-daily-24-0-0', 0], ['downup', 'v8-daily-24-1-0', 1], ['gridfour', 'v8-daily-24-2-0', 0]],
-    25: [['corners', 'v8-daily-25-0-0', 0], ['presale', 'v8-daily-25-1-0', 0], ['toast', 'v8-daily-25-2-0', 0]]
+    25: [['corners', 'v8-daily-25-0-0', 0], ['presale', 'v8-daily-25-1-0', 0], ['toast', 'v8-daily-25-2-0', 0]],
+    26: [['triple', 'v8-daily-26-0-0', 0], ['coinsmatch', 'v8-daily-26-1-1', 2], ['clock', 'v8-daily-26-2-1', 2]],
+    27: [['midnight', 'v8-daily-27-0-0', 0], ['jar', 'v8-daily-27-1-0', 1], ['speedavg', 'v8-daily-27-2-0', 1]],
+    28: [['tenths', 'v8-daily-28-0-0', 0], ['intervalslog', 'v8-daily-28-1-0', 0], ['dicestack', 'v8-daily-28-2-0', 0]],
+    29: [['counttwo', 'v8-daily-29-0-0', 0], ['compoundgrowth', 'v8-daily-29-1-0', 1], ['refill', 'v8-daily-29-2-0', 1]],
+    30: [['agesum', 'v8-daily-30-0-0', 0], ['pctpoints', 'v8-daily-30-1-0', 1], ['overlap', 'v8-daily-30-2-0', 0]],
+    31: [['scalingunits', 'v8-daily-31-0-0', 0], ['aroundpath', 'v8-daily-31-1-0', 0], ['snail', 'v8-daily-31-2-0', 1]],
+    32: [['tunnel', 'v8-daily-32-0-0', 1], ['punch', 'v8-daily-32-1-0', 0], ['loaves', 'v8-daily-32-2-0', 1]]
   };
   const PINNED = { 12: 1, 13: 1, 14: 1, 15: 1, 16: 1, 17: 1, 18: 1 };   // days set by hand, exempt from the no-early-return rules
   const SEEN = { 3: ['pctbase'] };   // an idea some players met on day 3, before that day's set was replaced
   // The first day a new kind may appear in the daily three. New kinds are spaced two days apart, so
   // no day ever carries two questions that have not been played before.
-  const FROM = { horse: 23, toast: 25, midnight: 27, tenths: 26, overlap: 28, ferry: 30 };
+  const FROM = { horse: 23, toast: 25, midnight: 27, tenths: 26, overlap: 28, ferry: 30, share: 33, calendar: 35, drawtwo: 37 };
   const plan = { days: [], lastIdea: {}, lastKind: {}, lastLook: {}, uses: {}, said: {} };
   function planDay(day) {
     while (plan.days.length < day) {
