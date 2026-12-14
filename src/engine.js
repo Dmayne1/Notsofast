@@ -768,7 +768,14 @@
     22: [['eleven', 'v8-daily-22-0-0', 0], ['cube', 'v8-daily-22-1-0', 0], ['untilaboy', 'v8-daily-22-2-0', 0]],
     23: [['siblinghalf', 'v8-daily-23-0-0', 0], ['horse', 'v8-daily-23-1-0', 0], ['triangle', 'v8-daily-23-2-0', 0]],
     24: [['queuequeue', 'v8-daily-24-0-0', 0], ['downup', 'v8-daily-24-1-0', 1], ['gridfour', 'v8-daily-24-2-0', 0]],
-    25: [['corners', 'v8-daily-25-0-0', 0], ['presale', 'v8-daily-25-1-0', 0], ['toast', 'v8-daily-25-2-0', 0]]
+    25: [['corners', 'v8-daily-25-0-0', 0], ['presale', 'v8-daily-25-1-0', 0], ['toast', 'v8-daily-25-2-0', 0]],
+    26: [['triple', 'v8-daily-26-0-0', 0], ['coinsmatch', 'v8-daily-26-1-1', 2], ['clock', 'v8-daily-26-2-1', 2]],
+    27: [['midnight', 'v8-daily-27-0-0', 0], ['jar', 'v8-daily-27-1-0', 1], ['speedavg', 'v8-daily-27-2-0', 1]],
+    28: [['tenths', 'v8-daily-28-0-0', 0], ['intervalslog', 'v8-daily-28-1-0', 0], ['dicestack', 'v8-daily-28-2-0', 0]],
+    29: [['counttwo', 'v8-daily-29-0-0', 0], ['compoundgrowth', 'v8-daily-29-1-0', 1], ['refill', 'v8-daily-29-2-0', 1]],
+    30: [['agesum', 'v8-daily-30-0-0', 0], ['pctpoints', 'v8-daily-30-1-0', 1], ['overlap', 'v8-daily-30-2-0', 0]],
+    31: [['scalingunits', 'v8-daily-31-0-0', 0], ['aroundpath', 'v8-daily-31-1-0', 0], ['snail', 'v8-daily-31-2-0', 1]],
+    32: [['tunnel', 'v8-daily-32-0-0', 1], ['punch', 'v8-daily-32-1-0', 0], ['loaves', 'v8-daily-32-2-0', 1]]
   };
   const PINNED = { 12: 1, 13: 1, 14: 1, 15: 1, 16: 1, 17: 1, 18: 1 };   // days set by hand, exempt from the no-early-return rules
   const SEEN = { 3: ['pctbase'] };   // an idea some players met on day 3, before that day's set was replaced
