@@ -15,6 +15,7 @@ Newest first.
 - Every existing family was compared with the last commit over 68,800 questions, and all 32 locked days were rebuilt: no wording, answer, trap or grade changed.
 - Tests: `node src/test.js` all passed (356,000 questions checked). `python3 src/journeys.py`: 215 checks, 0 failed.
 - Not from the idea list this week. The gambler's coin and the circle with 4 opposite 13 were weighed and left: for the coin, the obvious answer is the right one for most people, and the circle has no single wrong answer to fall for. The bookworm and the two cars stay out for the reasons given last week. The idea list is now used up; this week's three came from outside it.
+- Deploy: pushed to `main` and `gh-pages`. GitHub reports the Pages deployment of this run's commit as a success, and `index.html` on gh-pages is the new build. The run could not open https://playnotsofast.com itself (no route to the site from where it runs), so that last look was skipped, as it was last week.
 - Housekeeping: the run had no tool for attaching the repository, but the session already started in a fresh checkout of it with push access, level with `origin/main`, so the run went ahead from there.
 
 ## 7 December 2026 (day 22): weekly run
