@@ -282,6 +282,20 @@ const verify = {
   drawtwo(v) {   // every pair that could be drawn: how many pairs for each one that matches
     const items = []; for (let s = 0; s < v.sorts; s++) for (let i = 0; i < v.each; i++) items.push(s);
     let pairs = 0, same = 0; for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) { pairs++; if (items[i] === items[j]) same++; } return pairs / same; },
+  flash(v) {   // let the time run on, one tick at a time, until both go off on the same tick
+    for (let t = 1; t < 100000; t++) if (t % v.a === 0 && t % v.b === 0) return t; },
+  parts(v) {   // pour the parts into one row, one unit at a time, and count how much of the row is the first ingredient
+    const row = []; for (let i = 0; i < v.x; i++) row.push(1); for (let i = 0; i < v.y; i++) row.push(0);
+    return row.filter(Boolean).length / row.length * 100; },
+  honest(v) {   // try every number of odd ones out; keep those where there is at least one and no pair is made of two of them
+    const fits = [];
+    for (let k = 0; k <= v.n; k++) {
+      const odd = []; for (let i = 0; i < v.n; i++) odd.push(i < k);
+      let ok = k >= 1; for (let i = 0; ok && i < v.n; i++) for (let j = i + 1; j < v.n; j++) if (odd[i] && odd[j]) { ok = false; break; }
+      if (ok) fits.push(k);
+    }
+    if (fits.length !== 1) return undefined;
+    return v.rest ? v.n - fits[0] : fits[0]; },
   jointwork(v) { let done = 0, t = 0; const step = 1 / 1000; while (done < 1 - 1e-9) { done += step / v.x + step / v.y; t += step; } return Math.round(t * 1000) / 1000; }
 };
 

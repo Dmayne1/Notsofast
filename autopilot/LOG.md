@@ -2,6 +2,21 @@
 
 Newest first.
 
+## 21 December 2026 (day 36): weekly run
+
+- Locked days 33 to 39 (`Lock days through 39`, committed on its own before anything else changed). Tests passed on the lock alone.
+- Live numbers read from PostHog (daily answers, last 90 days): 169 answers in all, and the busiest kinds have 8. No kind has the 40 answers needed to act, so no grade changes, no rests and no new trap answers.
+- New questions, one for each grade:
+  - `flash`, grade 3, from day 40 (first used on day 40): "One lighthouse flashes every 6 seconds and another every 8 seconds. They flash together now. How many seconds until they next flash together?" Answer 24. The trap is 48.
+  - `parts`, grade 2, from day 42 (first used on day 42): "A painter mixes 1 part blue paint with 4 parts yellow. What % of the mix is blue?" Answer 20%. The trap is 25%.
+  - `honest`, grade 4, from day 44 (first used on day 44): "100 people are in a room. At least one is honest. Whichever two you pick, at least one of the pair is a liar. How many of the 100 are honest?" Answer 1. The traps are 50 and 99. Two of its four wordings ask for the other side (20 eggs, at least one bad, how many are good: 19), so the answer is not always 1.
+  - Corners and looks: `flash` sits in the gaps corner beside `calendar`; `parts` sits in the percent corner and shares a look with `triple` and `share`, so two "what % of the mix" questions do not land in the same week; `honest` has no corner and no look.
+- Cold check: a separate solver, given only the text of all twelve variants, reached every answer. A second reader looking for other readings called all twelve clean and offered one optional tightening, which was taken ("the dry mix" for the cement wording, to shut out the water in real mortar). The changed wording, with one wording of each of the other two kinds, was checked cold again by a fresh solver: every answer the same, every wording called clean.
+- Every existing family was compared with the last commit over 106,800 questions, and all 39 locked days were rebuilt: no wording, answer, trap or grade changed.
+- Tests: `node src/test.js` all passed (368,000 questions checked). `python3 src/journeys.py`: 215 checks, 0 failed.
+- Weighed and left for another week: "you have 10 more sweets than a friend, how many must you give to be level" (answer 5; good, but its click, halving a difference, sits close to the bat and ball) and "how many seconds until you hear the echo from a cliff 340 m away" (answer 2; a clean there-and-back trap, perhaps too easy). Either could be the grade 2 question of a later run. Dropped for being old ideas in new clothes: first to two wins after winning the first game (the weekend rain again), tables pushed together in a row (the glued dice again), the perimeter of half a square (too near the notched garden).
+- Housekeeping: as last week, the run had no tool for attaching the repository, but the session started in a fresh checkout of it with push access, level with `origin/main`, so the run went ahead from there.
+
 ## 14 December 2026 (day 29): weekly run
 
 - Locked days 26 to 32 (`Lock days through 32`, committed on its own before anything else changed). Tests passed on the lock alone.

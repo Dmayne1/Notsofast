@@ -689,6 +689,38 @@
     return { q: p[0], pre: '1 in ', a: left, baits: [sorts, sorts * sorts, 2 * sorts], why: 'Whatever the first ' + p[2] + ' is, ' + left + ' are left and only 1 of them matches it. It feels like 1 in ' + sorts + ', but the first ' + p[2] + ' has already used up one of its own kind.', v: { t: 'drawtwo', sorts: sorts, each: 2 } };
   });
 
+  fam('flash', 2, function (r, turn) {
+    const p = walk(r, turn, [
+      [6, 8, 'One lighthouse flashes', 'seconds', 'flash'],
+      [4, 6, 'One bell rings', 'minutes', 'ring'],
+      [6, 9, 'One tap drips', 'seconds', 'drip'],
+      [4, 10, 'One light on a tree blinks', 'seconds', 'blink']
+    ]), a = p[0], b = p[1];
+    let g = a, h = b; while (h) { const t = g % h; g = h; h = t; }
+    const first = a * b / g;
+    return { q: p[2] + ' every ' + a + ' ' + p[3] + ' and another every ' + b + ' ' + p[3] + '. They ' + p[4] + ' together now. How many ' + p[3] + ' until they next ' + p[4] + ' together?', suf: p[3], a: first, baits: [a * b], why: 'It feels like ' + a + ' × ' + b + ' = ' + (a * b) + ', and they do ' + p[4] + ' together then, but not for the first time. ' + first + ' is already ' + (first / a) + ' lots of ' + a + ' and ' + (first / b) + ' lots of ' + b + '.', v: { t: 'flash', a: a, b: b } };
+  });
+
+  fam('parts', 1, function (r, turn) {
+    const p = walk(r, turn, [
+      ['A painter mixes 1 part blue paint with 4 parts yellow. What % of the mix is blue?', 1, 4, 'The mix is 5 parts in all, and 1 of them is blue.'],
+      ['A builder mixes 1 part cement with 3 parts sand. What % of the dry mix is cement?', 1, 3, 'The mix is 4 parts in all, and 1 of them is cement.'],
+      ['A drink is made from 2 parts cordial and 3 parts water. What % of the drink is cordial?', 2, 3, 'The drink is 5 parts in all, and 2 of them are cordial.'],
+      ['On a school trip there is 1 teacher for every 4 pupils, and nobody else. What % of the people on the trip are teachers?', 1, 4, 'Each teacher comes with 4 pupils, so the teacher is 1 person in every 5.']
+    ]), x = p[1], y = p[2];
+    return { q: p[0], suf: '%', a: 100 * x / (x + y), baits: [100 * x / y], why: p[3] + ' ' + x + ' out of ' + (x + y) + ' is ' + (100 * x / (x + y)) + '%. ' + x + ' to ' + y + ' is not the same as ' + x + ' in ' + y + '.', v: { t: 'parts', x: x, y: y } };
+  });
+
+  fam('honest', 3, function (r, turn) {
+    const p = walk(r, turn, [
+      ['100 people are in a room. At least one is honest. Whichever two you pick, at least one of the pair is a liar. How many of the 100 are honest?', 100, 0, 'honest', 'If two of them were honest, that pair would have no liar in it. So there cannot be two, and there is at least one: exactly 1 is honest.'],
+      ['A box holds 20 eggs. At least one is bad. Whichever two you pick, at least one of the pair is good. How many of the 20 are good?', 20, 1, 'good', 'If two eggs were bad, that pair would have no good egg in it. So exactly 1 egg is bad, and the other 19 are good.'],
+      ['A bag holds 40 marbles, each red or blue. At least one is red. Whichever two you pick, at least one of the pair is blue. How many of the 40 are red?', 40, 0, 'red', 'If two marbles were red, that pair would have no blue in it. So there cannot be two, and there is at least one: exactly 1 is red.'],
+      ['30 cards lie face down. At least one is an ace. Whichever two you turn over, at least one of the pair is not an ace. How many of the 30 are not aces?', 30, 1, 'cards', 'If two cards were aces, that pair would break the rule. So exactly 1 card is an ace, and the other 29 are not.']
+    ]), n = p[1], ans = p[2] ? n - 1 : 1;
+    return { q: p[0], suf: p[3], a: ans, baits: [n / 2, n - ans], why: p[4], v: { t: 'honest', n: n, rest: p[2] } };
+  });
+
 
   /* ---------- Grades and sets ---------- */
 
@@ -701,16 +733,16 @@
     sumdiff: 2, siblinghalf: 2, siblingtwice: 2, corners: 2, divhalf: 2, doublinghalf: 2, queuequeue: 2, ratestime: 2, socksany: 2, till: 2,
     intervalsfloors: 2, intervalspills: 2, intervalsmonday: 2, scalingsquare: 2, scalingunits: 2,
     addup: 2, bidmas: 2, counttwo: 2, countthree: 2, countodd: 2, tunnel: 2, bogof: 2, eleven: 2, agesum: 2, glue: 2, string: 2,
-    magnify: 2, triple: 2, hourhand: 2, decimaltime: 2, combosdials: 2, midnight: 2, tenths: 2, calendar: 2,
+    magnify: 2, triple: 2, hourhand: 2, decimaltime: 2, combosdials: 2, midnight: 2, tenths: 2, calendar: 2, parts: 2,
     // 3: the second. Needs a second look.
     coinsmatch: 3, compounddiscount: 3, compoundgrowth: 3, cube: 3, doublingquarter: 3, doublingtwo: 3, downup: 3, intervalslog: 3,
     matchesknockout: 3, matchessnap: 3, matchesshake: 3, pigeon: 3, pigeoncoins: 3, punch: 3, scalingpizza: 3, scalingcube: 3, selfref: 3,
     jar: 3, gridthree: 3, workrate: 3, wavg: 3, liftavg: 3, aroundpath: 3, aroundposts: 3, presale: 3, ladder: 3, weekend: 3, pctpoints: 3,
-    combosscores: 3, stepcarpet: 3, stepnotch: 3, cake: 3, eitherorcards: 3, eitherornumbers: 3, horse: 3, ferry: 3, share: 3,
+    combosscores: 3, stepcarpet: 3, stepnotch: 3, cake: 3, eitherorcards: 3, eitherornumbers: 3, horse: 3, ferry: 3, share: 3, flash: 3,
     // 4: the third. Hard, but a minute of thought gets there.
     balance: 4, clock: 4, digitsappear: 4, fly: 4, intervalsclock: 4, ratescount: 4, ratesworkers: 4, refill: 4, reverse: 4, snail: 4, speedavg: 4, cuts: 4,
     chain: 4, triangle: 4, slowclock: 4, zeros: 4, gridfour: 4, boxes: 4, brothers: 4, tyres: 4, piles: 4,
-    headstart: 4, dicestack: 4, hat: 4, bags: 4, loaves: 4, untilaboy: 4, stick: 4, toast: 4, overlap: 4, drawtwo: 4,
+    headstart: 4, dicestack: 4, hat: 4, bags: 4, loaves: 4, untilaboy: 4, stick: 4, toast: 4, overlap: 4, drawtwo: 4, honest: 4,
     // 5: most people miss these, or they need real working out. Endless mode only.
     baserate: 5, classiccable: 5, classiccards: 5, classiccoinroll: 5, classicmonty: 5, classicrope: 5, classictwokids: 5, clockopposite: 5, clockoverlap: 5,
     dilutionleave: 5, dilutionweigh: 5, lockers: 5, bridge: 5
@@ -740,11 +772,11 @@
   function ideaOf(kind) { return IDEA[kind] || (IDEA[kind] = famOf(kind).id); }
   // The corner of maths an idea lives in. A day never takes two from the same corner.
   const CORNER = {
-    percent: ['downup', 'pctbase', 'compound', 'bogof', 'pctpoints', 'dilution', 'baserate', 'triple', 'share'],
+    percent: ['downup', 'pctbase', 'compound', 'bogof', 'pctpoints', 'dilution', 'baserate', 'triple', 'share', 'parts'],
     chance: ['coins', 'weekend', 'conditional', 'pigeonhole', 'untilaboy', 'stick', 'midnight', 'drawtwo'],
     average: ['wavg', 'liftavg', 'speed'],
     rate: ['rates', 'workrate', 'dry', 'tunnel', 'fly', 'slowclock', 'doubling', 'snail', 'tyres', 'headstart', 'hat', 'toast', 'ferry'],
-    gaps: ['intervals', 'count', 'around', 'minusone', 'queue', 'handshake', 'eitheror', 'combos', 'overlap', 'calendar'],
+    gaps: ['intervals', 'count', 'around', 'minusone', 'queue', 'handshake', 'eitheror', 'combos', 'overlap', 'calendar', 'flash'],
     shape: ['scaling', 'cube', 'grid', 'corners', 'triangle', 'cuts', 'fold', 'glue', 'coinroll', 'rope', 'cable', 'magnify', 'step', 'dicestack'],
     halves: ['sumdiff', 'selfref', 'jar', 'divhalf', 'sibling', 'agesum', 'brothers', 'loaves']
   };
@@ -758,7 +790,7 @@
     train: ['tunnel', 'fly'], age: ['siblinghalf', 'siblingtwice', 'agesum'], sale: ['bogof', 'compounddiscount', 'presale'],
     coin: ['pigeoncoins', 'balance', 'bags'], updown: ['downup', 'reverse'], deal: ['till', 'horse'],
     holds: ['toast', 'ferry'], sum: ['bidmas', 'divhalf', 'tenths'],
-    times: ['triple', 'share'], week: ['intervalsmonday', 'calendar'], match: ['coinsmatch', 'drawtwo']
+    times: ['triple', 'share', 'parts'], week: ['intervalsmonday', 'calendar'], match: ['coinsmatch', 'drawtwo']
   };
   const LOOK = {}, LOOK_GAP = 7, JITTER = 3, APART = 5;
   Object.keys(LOOKS).forEach(function (l) { LOOKS[l].forEach(function (k) { LOOK[k] = l; }); });
@@ -819,7 +851,7 @@
   const SEEN = { 3: ['pctbase'] };   // an idea some players met on day 3, before that day's set was replaced
   // The first day a new kind may appear in the daily three. New kinds are spaced two days apart, so
   // no day ever carries two questions that have not been played before.
-  const FROM = { horse: 23, toast: 25, midnight: 27, tenths: 26, overlap: 28, ferry: 30, share: 33, calendar: 35, drawtwo: 37 };
+  const FROM = { horse: 23, toast: 25, midnight: 27, tenths: 26, overlap: 28, ferry: 30, share: 33, calendar: 35, drawtwo: 37, flash: 40, parts: 42, honest: 44 };
   const plan = { days: [], lastIdea: {}, lastKind: {}, lastLook: {}, uses: {}, said: {} };
   function planDay(day) {
     while (plan.days.length < day) {
