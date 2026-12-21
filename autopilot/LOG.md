@@ -2,6 +2,23 @@
 
 Newest first.
 
+## 21 December 2026 (day 36), later the same day: by request, puzzles in place of sums
+
+- Asked for after the weekly run below: the questions all feel like the same type (sums in a story), so add puzzles that are not sums, and have the weekly run do the same from now on.
+- Nothing locked changed. The lock still reaches day 39, and none of the morning's three new kinds had been used by a daily.
+- Rested, on the day they were added: `flash` (lighthouses) and `parts` (paint mix). Both are sums. They stay in the bank and keep their grades; taking a kind out of `RESTED` brings it back.
+- Kept: `honest`, grade 4, from day 44. It is a logic puzzle already.
+- Added in their place:
+  - `cogs`, grade 2, a picture-it puzzle, from day 40 (first used on day 40): "5 cogs sit in a row with their teeth meshed, so each one turns the next. You turn the first one clockwise. How many of the 5 turn clockwise?" Answer 3. The traps are 5 and 2. Other wordings ask how many turn anticlockwise, or use rollers.
+  - `allbut`, grade 3, a logic puzzle, from day 42 (first used on day 42): "A family keeps only dogs, cats and fish. All but 2 of its pets are dogs, all but 2 are cats and all but 2 are fish. How many pets does it have?" Answer 3. The traps are 6 and 2. Other wordings give 6, 4 and 9.
+  - Corners and looks: `cogs` sits in the shape corner, so a day does not carry two picture-it questions; `allbut` has no corner and no look.
+- That still makes three new kinds in play this week: `cogs`, `allbut` and `honest`.
+- Cold check: a separate solver, given only the text of all eight variants, reached every answer. A second reader flagged two `cogs` wordings ("joined" could mean a chain or a shared shaft, where every cog turns the same way) and called the rest clean. All four `cogs` wordings were tightened ("with their teeth meshed"; the rollers "side by side, each one's rim pressed tight against the next"), the numbers were spread so the answer is not 3 in three of four, and the pet shop became a family's pets. The changed wordings were checked cold again by fresh solvers: every answer the same, every wording called clean.
+- `AUTOPILOT.md` changed, as asked: from now on at least two of each week's three new questions must be puzzles where the work is seeing or reasoning (logic, picture it, read it carefully, sideways), not calculating. The idea list was refilled with puzzles of that kind.
+- Every existing family, this morning's three included, was compared with the live build, and all 39 locked days were rebuilt: no wording, answer, trap or grade changed.
+- Tests: `node src/test.js` all passed (376,000 questions checked). `python3 src/journeys.py`: 215 checks, 0 failed.
+- Not done, and worth a person's yes or no: the grade 1 openers that are read-it-carefully puzzles (the sheep, the stamps, the cats in the corners, two fathers and two sons, months with 28 days) never reach the daily three. Moving some to grade 2 would put that kind in the first slot of the day at once. It was left alone because it changes grades without live numbers behind it.
+
 ## 21 December 2026 (day 36): weekly run
 
 - Locked days 33 to 39 (`Lock days through 39`, committed on its own before anything else changed). Tests passed on the lock alone.

@@ -86,6 +86,24 @@ ideas in play (the tests check).
 
 One each for grades 2, 3 and 4 if good ones can be found. Fewer is fine.
 
+**The mix: puzzles, not sums.** Most of the bank is arithmetic in a story: counting, shapes, rates,
+percentages. Since 21 December 2026 the weekly run adds the other kind. At least two of each week's
+three new questions must be puzzles where the work is seeing or reasoning, not calculating, and all
+three when good ones can be found. If only sums can be found that pass the bar, add at most one and
+say so in the log. The kinds wanted:
+
+- Logic: a few statements that pin the answer down (`honest`, `allbut`, `boxes`, `brothers`).
+- Picture it: something that has to be seen in the head (`cogs`, `ladder`, `magnify`, `punch`).
+- Read it carefully: the question says something other than what a quick ear hears (`midnight`,
+  `till`, and the grade 1 openers in the `listen` and `picture` families).
+- Sideways: an everyday scene where the obvious way of thinking about it is wrong (`horse`, `hat`).
+
+They still give one typed number, and every line of the bar below still applies. A riddle whose
+answer hangs on a pun, a double meaning or something the question hides is not wanted: it has two
+defensible answers, and the cold check should drop it. Where the idea allows, vary the answer
+across a kind's wordings (ask for the other side, change how many), so the kind cannot be learnt
+by heart after one outing.
+
 **The bar.** Every question must pass all of these:
 
 - Short enough to say to a friend from memory. 190 characters at the very most; most are near 100.
@@ -124,12 +142,16 @@ wording can be read two ways, drop the question. Print every variant of each new
 them all: grammar, plurals, units, and that `why` is true for every variant.
 
 Ideas not yet in the bank, to start from (check each against the bar; do not take them on trust):
-a bookworm eating from page 1 of volume 1 to the last page of volume 2 on a shelf; two cars
-driving towards each other, how far apart one hour before they meet; a rowing boat that holds
-two, fewest crossings to get four people over; people in a circle where number 4 stands opposite
-number 13; a coin that has landed heads five times, chance of heads next; the least possible
-overlap when 70% have a dog and 60% have a cat; 0.2 × 0.4. When these run out, find new ones:
-classic lateral-thinking and recreational-maths puzzles with a single number as the answer.
+a list of three statements, "exactly one of these is false", "exactly two are false", "exactly three
+are false", how many are true; three people where the first says the second is lying, the second
+says the third is lying and the third says both the others are lying, how many tell the truth; an
+odd number of cogs meshed in a ring, how many can turn; a clock seen in a mirror; the number
+opposite 4 on a clock face; a stopped clock, how many times a day it is right. Two sums were weighed
+and kept back for a week that needs one: you have 10 more sweets than a friend, how many must you
+hand over to be level; how many seconds until the echo comes back from a cliff 340 m away. Weighed
+and dropped, not to be brought back: the bookworm, two cars one hour before they meet, the circle
+where 4 stands opposite 13, the coin that has landed heads five times. When these run out, find new
+ones: classic logic, lateral-thinking and picture-it puzzles with a single number as the answer.
 
 ### 4. Test, build, ship
 

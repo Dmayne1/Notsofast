@@ -1160,6 +1160,26 @@ body.desk .foot { margin-top: 26px; }
     return { q: p[0], suf: p[3], a: ans, baits: [n / 2, n - ans], why: p[4], v: { t: 'honest', n: n, rest: p[2] } };
   });
 
+  fam('cogs', 1, function (r, turn) {
+    const p = walk(r, turn, [
+      ['5 cogs sit in a row with their teeth meshed, so each one turns the next. You turn the first one clockwise. How many of the 5 turn clockwise?', 5, 1, 'cogs', 'cog'],
+      ['A toy has 9 gear wheels in a row with their teeth meshed, so each one turns the next. You turn the first one clockwise. How many of the 9 turn anticlockwise?', 9, 0, 'wheels', 'wheel'],
+      ['11 cogs sit in a row with their teeth meshed, so each one turns the next. You turn the first one clockwise. How many of the 11 turn clockwise?', 11, 1, 'cogs', 'cog'],
+      ['A machine has 6 rollers side by side, each one’s rim pressed tight against the next, so each one turns the next. The first one turns clockwise. How many of the 6 turn clockwise?', 6, 1, 'rollers', 'roller']
+    ]), n = p[1], same = Math.ceil(n / 2), ans = p[2] ? same : n - same;
+    return { q: p[0], suf: p[3], a: ans, baits: p[2] ? [n, n - ans] : [0, n - ans, n], why: 'Where two ' + p[3] + ' touch, they push each other opposite ways, so every ' + p[4] + ' turns the other way from its neighbour. Along the row it goes clockwise, anticlockwise, clockwise, and so on: ' + same + ' clockwise and ' + (n - same) + ' anticlockwise.', v: { t: 'cogs', n: n, same: p[2] } };
+  });
+
+  fam('allbut', 2, function (r, turn) {
+    const p = walk(r, turn, [
+      ['A family keeps only dogs, cats and fish. All but 2 of its pets are dogs, all but 2 are cats and all but 2 are fish. How many pets does it have?', 3, 2, 'pets', 'All but 2 are dogs, so the cats and fish together make 2. In the same way the dogs and fish make 2, and the dogs and cats make 2. That only works with 1 of each: 3 pets.'],
+      ['A bag has only mints, toffees and jellies. All but 4 of the sweets are mints, all but 4 are toffees and all but 4 are jellies. How many sweets are in the bag?', 3, 4, 'sweets', 'All but 4 are mints, so the toffees and jellies together make 4. In the same way the mints and jellies make 4, and the mints and toffees make 4. That only works with 2 of each: 6 sweets.'],
+      ['A drawer has only red, blue, green and white socks. All but 3 are red, all but 3 are blue, all but 3 are green and all but 3 are white. How many socks are in it?', 4, 3, 'socks', 'All but 3 are red, so the blue, green and white socks together make 3. The same goes for every colour, and that only works with 1 of each: 4 socks.'],
+      ['A vase has only roses, tulips and lilies. All but 6 of the flowers are roses, all but 6 are tulips and all but 6 are lilies. How many flowers are in the vase?', 3, 6, 'flowers', 'All but 6 are roses, so the tulips and lilies together make 6. In the same way the roses and lilies make 6, and the roses and tulips make 6. That only works with 3 of each: 9 flowers.']
+    ]), k = p[1], b = p[2];
+    return { q: p[0], suf: p[3], a: k * b / (k - 1), baits: [k * b, b], why: p[4], v: { t: 'allbut', sorts: k, but: b } };
+  });
+
 
   /* ---------- Grades and sets ---------- */
 
@@ -1172,12 +1192,12 @@ body.desk .foot { margin-top: 26px; }
     sumdiff: 2, siblinghalf: 2, siblingtwice: 2, corners: 2, divhalf: 2, doublinghalf: 2, queuequeue: 2, ratestime: 2, socksany: 2, till: 2,
     intervalsfloors: 2, intervalspills: 2, intervalsmonday: 2, scalingsquare: 2, scalingunits: 2,
     addup: 2, bidmas: 2, counttwo: 2, countthree: 2, countodd: 2, tunnel: 2, bogof: 2, eleven: 2, agesum: 2, glue: 2, string: 2,
-    magnify: 2, triple: 2, hourhand: 2, decimaltime: 2, combosdials: 2, midnight: 2, tenths: 2, calendar: 2, parts: 2,
+    magnify: 2, triple: 2, hourhand: 2, decimaltime: 2, combosdials: 2, midnight: 2, tenths: 2, calendar: 2, parts: 2, cogs: 2,
     // 3: the second. Needs a second look.
     coinsmatch: 3, compounddiscount: 3, compoundgrowth: 3, cube: 3, doublingquarter: 3, doublingtwo: 3, downup: 3, intervalslog: 3,
     matchesknockout: 3, matchessnap: 3, matchesshake: 3, pigeon: 3, pigeoncoins: 3, punch: 3, scalingpizza: 3, scalingcube: 3, selfref: 3,
     jar: 3, gridthree: 3, workrate: 3, wavg: 3, liftavg: 3, aroundpath: 3, aroundposts: 3, presale: 3, ladder: 3, weekend: 3, pctpoints: 3,
-    combosscores: 3, stepcarpet: 3, stepnotch: 3, cake: 3, eitherorcards: 3, eitherornumbers: 3, horse: 3, ferry: 3, share: 3, flash: 3,
+    combosscores: 3, stepcarpet: 3, stepnotch: 3, cake: 3, eitherorcards: 3, eitherornumbers: 3, horse: 3, ferry: 3, share: 3, flash: 3, allbut: 3,
     // 4: the third. Hard, but a minute of thought gets there.
     balance: 4, clock: 4, digitsappear: 4, fly: 4, intervalsclock: 4, ratescount: 4, ratesworkers: 4, refill: 4, reverse: 4, snail: 4, speedavg: 4, cuts: 4,
     chain: 4, triangle: 4, slowclock: 4, zeros: 4, gridfour: 4, boxes: 4, brothers: 4, tyres: 4, piles: 4,
@@ -1195,7 +1215,10 @@ body.desk .foot { margin-top: 26px; }
   // Kinds taken out of play, with the reason. A rested kind is never picked for a new day, a private
   // round, a party or endless mode, but it is still in the bank, so a locked day that used it reads
   // exactly as it did. To retire a question, add it here: never delete its family or its grade.
-  const RESTED = {};
+  const RESTED = {
+    flash: 'rested on 21 December 2026, the day it was added and before any daily used it: set aside for puzzles that are not sums',
+    parts: 'rested on 21 December 2026, the day it was added and before any daily used it: set aside for puzzles that are not sums'
+  };
   function kindsAt(grade) { return Object.keys(GRADE).filter(function (k) { return GRADE[k] === grade && !RESTED[k]; }); }
 
   // The idea behind a kind: the one trick it turns on. Two kinds with the same idea are the same
@@ -1216,7 +1239,7 @@ body.desk .foot { margin-top: 26px; }
     average: ['wavg', 'liftavg', 'speed'],
     rate: ['rates', 'workrate', 'dry', 'tunnel', 'fly', 'slowclock', 'doubling', 'snail', 'tyres', 'headstart', 'hat', 'toast', 'ferry'],
     gaps: ['intervals', 'count', 'around', 'minusone', 'queue', 'handshake', 'eitheror', 'combos', 'overlap', 'calendar', 'flash'],
-    shape: ['scaling', 'cube', 'grid', 'corners', 'triangle', 'cuts', 'fold', 'glue', 'coinroll', 'rope', 'cable', 'magnify', 'step', 'dicestack'],
+    shape: ['scaling', 'cube', 'grid', 'corners', 'triangle', 'cuts', 'fold', 'glue', 'coinroll', 'rope', 'cable', 'magnify', 'step', 'dicestack', 'cogs'],
     halves: ['sumdiff', 'selfref', 'jar', 'divhalf', 'sibling', 'agesum', 'brothers', 'loaves']
   };
   const DOMAIN = {};
@@ -1290,7 +1313,7 @@ body.desk .foot { margin-top: 26px; }
   const SEEN = { 3: ['pctbase'] };   // an idea some players met on day 3, before that day's set was replaced
   // The first day a new kind may appear in the daily three. New kinds are spaced two days apart, so
   // no day ever carries two questions that have not been played before.
-  const FROM = { horse: 23, toast: 25, midnight: 27, tenths: 26, overlap: 28, ferry: 30, share: 33, calendar: 35, drawtwo: 37, flash: 40, parts: 42, honest: 44 };
+  const FROM = { horse: 23, toast: 25, midnight: 27, tenths: 26, overlap: 28, ferry: 30, share: 33, calendar: 35, drawtwo: 37, flash: 40, parts: 42, honest: 44, cogs: 40, allbut: 42 };
   const plan = { days: [], lastIdea: {}, lastKind: {}, lastLook: {}, uses: {}, said: {} };
   function planDay(day) {
     while (plan.days.length < day) {

@@ -296,6 +296,17 @@ const verify = {
     }
     if (fits.length !== 1) return undefined;
     return v.rest ? v.n - fits[0] : fits[0]; },
+  cogs(v) {   // turn the first, then let each one push the next the other way, and count
+    const dir = [1]; for (let i = 1; i < v.n; i++) dir.push(-dir[i - 1]);
+    return dir.filter(d => d === (v.same ? 1 : -1)).length; },
+  allbut(v) {   // try every way of filling it with at least none of each sort; keep the totals where each sort leaves exactly `but` others
+    const totals = new Set(), max = 3 * v.but;
+    (function fill(counts) {
+      if (counts.length === v.sorts) { const total = counts.reduce((x, y) => x + y, 0); if (total > 0 && counts.every(c => total - c === v.but)) totals.add(total); return; }
+      for (let c = 0; c <= max; c++) fill(counts.concat(c));
+    })([]);
+    if (totals.size !== 1) return undefined;
+    return Array.from(totals)[0]; },
   jointwork(v) { let done = 0, t = 0; const step = 1 / 1000; while (done < 1 - 1e-9) { done += step / v.x + step / v.y; t += step; } return Math.round(t * 1000) / 1000; }
 };
 
