@@ -17,6 +17,7 @@ Newest first.
 - `AUTOPILOT.md` changed, as asked: from now on at least two of each week's three new questions must be puzzles where the work is seeing or reasoning (logic, picture it, read it carefully, sideways), not calculating. The idea list was refilled with puzzles of that kind.
 - Every existing family, this morning's three included, was compared with the live build, and all 39 locked days were rebuilt: no wording, answer, trap or grade changed.
 - Tests: `node src/test.js` all passed (376,000 questions checked). `python3 src/journeys.py`: 215 checks, 0 failed.
+- Deploy: pushed to `main` and `gh-pages`. GitHub reports the Pages deployment of this commit as a success, and `index.html` on gh-pages is the new build.
 - Not done, and worth a person's yes or no: the grade 1 openers that are read-it-carefully puzzles (the sheep, the stamps, the cats in the corners, two fathers and two sons, months with 28 days) never reach the daily three. Moving some to grade 2 would put that kind in the first slot of the day at once. It was left alone because it changes grades without live numbers behind it.
 
 ## 21 December 2026 (day 36): weekly run
