@@ -15,6 +15,7 @@ Newest first.
 - Every existing family was compared with the last commit over 106,800 questions, and all 39 locked days were rebuilt: no wording, answer, trap or grade changed.
 - Tests: `node src/test.js` all passed (368,000 questions checked). `python3 src/journeys.py`: 215 checks, 0 failed.
 - Weighed and left for another week: "you have 10 more sweets than a friend, how many must you give to be level" (answer 5; good, but its click, halving a difference, sits close to the bat and ball) and "how many seconds until you hear the echo from a cliff 340 m away" (answer 2; a clean there-and-back trap, perhaps too easy). Either could be the grade 2 question of a later run. Dropped for being old ideas in new clothes: first to two wins after winning the first game (the weekend rain again), tables pushed together in a row (the glued dice again), the perimeter of half a square (too near the notched garden).
+- Deploy: pushed to `main` and `gh-pages`. GitHub reports the Pages deployment of this run's commit as a success, and `index.html` on gh-pages is the new build. https://playnotsofast.com answered a plain page fetch with the game's title and its scripts-off message, so the site is up; the fetch does not run scripts, so it could not show the new questions themselves.
 - Housekeeping: as last week, the run had no tool for attaching the repository, but the session started in a fresh checkout of it with push access, level with `origin/main`, so the run went ahead from there.
 
 ## 14 December 2026 (day 29): weekly run
